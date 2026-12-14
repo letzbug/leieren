@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h97GXzL8bnquSek/m4n/+w/LCkknG0kFYv1G/W7xiLY='; style-src 'sha256-97wDxle9DlbVeb/Tj2XjnP4bTFVhX4Igfezf5E6Rr6g='; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HOUdS2Rq4KS0y1HZ+NV0o/PNCwDwC+6/HN1iG5MKhI4='; style-src 'sha256-n/8E1UHdmaLs0XWqLgwYqpkL/9be0BJuUD6mU4ZVvyA='; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="theme-color" content="#201849">
   <title>léieren. – The Art of Learning</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1MCI+CjxwYXRoIGZpbGw9IiNiOWFjZmYiIGQ9Ik0xIDE1UTE1IDE2IDI2IDI1TDI3IDQ3UTE4IDQwIDQgMzlRMSAzOSAxIDM2WiIvPgo8cGF0aCBmaWxsPSIjZmZmIiBkPSJNNyA4UTE4IDggMjYgMTlWNDJRMTkgMzUgNyAzNFpNNDkgOFEzOCA4IDMwIDE5VjQyUTM3IDM1IDQ5IDM0WiIvPgo8cGF0aCBmaWxsPSIjZDJjYWZmIiBkPSJNNTUgMTVRNDEgMTYgMzAgMjVMMjkgNDdRMzggNDAgNTIgMzlRNTUgMzkgNTUgMzZaIi8+CjxwYXRoIGZpbGw9IiNmZmRhNzYiIGQ9Ik0yOCAwUTI5IDggMzcgOVEyOSAxMCAyOCAxOFEyNyAxMCAxOSA5UTI3IDggMjggMFoiLz4KPC9zdmc+Cg==">
@@ -486,21 +486,295 @@ dialog button[aria-pressed=true],dialog button:not(.primary):hover{background:va
 @media(max-width:620px){
   [data-expanded=on]:not([data-focus=on]) .guide{margin-top:42px}
 }
+/* 0.2 — one shared atelier, with a larger interactive sheet for tutoring */
+#lesson{min-width:0;background:var(--paper);border-radius:var(--radius);box-shadow:0 6px 0 -1px #cec6e7,0 24px 60px #0e0a3752;--h:52px;--pad:clamp(22px,2.4vw,48px)}
+#lesson button:disabled{opacity:1;cursor:default}
+#w-nav .w-count{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;background:#d7f6ec;color:#104938;font-size:.81em;border-radius:20px;padding:0 4px}
+#switchpage{justify-self:center;gap:8px;font-size:.9rem}
+#switchpage svg{width:1.27em}
+#explainLang svg{width:1em}
+.w-head,.w-head>div:last-child,.w-custom,.w-next,.w-reason,.w-tools,.r-switch,.r-switch>div,.r-switch label,.w-voice,.w-samples,.r-top{display:flex;align-items:center;gap:9px}
+.w-head{padding:clamp(18px,2.4vh,30px) var(--pad) clamp(13px,1.9vh,23px);justify-content:space-between;flex-wrap:wrap}
+.w-heading small{font-weight:bold;font-size:.84em;color:var(--accent);letter-spacing:.025em;display:block;margin-bottom:3px}
+.w-head h1{font-size:clamp(1.47rem,2.05vw,2.18rem)}
+.w-head button,.w-tools button,.w-reason button,.w-custom button{font-size:.925em;border-radius:30px;color:var(--accent);padding-inline:.9em}
+.w-head .w-own,.w-custom button.place{background:var(--soft)}
+.w-head .langs{gap:6px;padding-inline:.57em}
+.w-head button svg:first-child{width:1.2em}
+.w-head button:hover,.w-tools button:hover,.w-tools button[aria-pressed=true],.w-custom button:hover,.w-reason .quiet:hover{background:#e8e1ff}
+.w-sheet{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vh,24px);background:radial-gradient(var(--dot) .8px,transparent 1px) center/20px 20px;border-block:1px solid #e8e5f1;padding:clamp(17px,2.6vh,34px) var(--pad) clamp(12px,1.8vh,22px)}
+#w-text{width:100%;font-size:clamp(1.26rem,1.64vw,1.75rem);letter-spacing:-.02em;line-height:1.44;font-weight:700;text-wrap:pretty}
+[data-space=wide] #w-text{letter-spacing:.065em;word-spacing:.13em;line-height:1.8}
+#lesson .formula{font-size:clamp(2rem,4vw,3.8rem)}
+#lesson .formula b{width:auto;padding-inline:.13em}
+.w-key{display:inline;background:linear-gradient(transparent 65%,#ffe8a6 65%);color:var(--accent);border-radius:.17em;min-height:0;line-height:inherit;letter-spacing:inherit;padding:0 .06em;text-align:left}
+.w-key:hover,.w-key.marked{background:#ffe5a0;color:#3e227f}
+.w-diagram{width:100%;display:flex;align-items:center;flex-direction:column;gap:4px}
+.w-trays{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:1.5%;row-gap:7px;place-items:center;justify-content:center}
+.w-trays.group2{grid-template-columns:repeat(2,min(39%,166px))}
+.w-trays:is(.group3,.group6){grid-template-columns:repeat(3,min(32%,185px))}
+.w-trays:is(.group4,.group7,.group8){grid-template-columns:repeat(4,23.5%)}
+.traybutton{flex-direction:column;width:100%;padding:0;gap:0;min-width:0;border-radius:10%;max-width:170px;transition:transform var(--speed)}
+.traybutton:not(:disabled):hover{transform:translateY(-3px)}
+.traybutton:not(:disabled):active{transform:scale(.97)}
+.traywrap{display:grid;place-items:center;width:100%;aspect-ratio:160/112;position:relative;container-type:inline-size}
+.tray{width:100%;position:absolute;inset:0}
+.traybutton small{color:var(--accent);font-weight:bold;font-size:.925rem;line-height:1.3}
+.traybutton.filled small{color:#147152}
+.traywrap b{position:absolute;top:24%;left:50%;transform:translateX(-50%);display:grid;place-items:center;background:white;border-radius:50%;width:26%;aspect-ratio:1;font-size:clamp(1rem,2vw,2rem);font-size:22cqw;line-height:1;color:var(--accent);box-shadow:0 3px 4px #29171228}
+.w-trays:not(.group2,.group3,.group4,.group5) .traybutton{max-width:112px}
+.traybutton:not(.type0) .traywrap:before{content:"";position:absolute;inset:5% 1% 6%;border-radius:18%;background:#eee9ff;border:2px solid #bba8ed;box-shadow:0 5px 0 #d9cef6}
+.traybutton.type1 .traywrap:before{border-radius:24% 24% 40% 40%;background:#ffedc9;border-color:#deb065;box-shadow:0 4px 0 #f7d090}
+.traybutton.type3 .traywrap:before{border-radius:50%;background:#fffaf0;border:4px double #6f9da8;box-shadow:0 4px 0 #d2e2e7}
+.traybutton.type4 .traywrap:before{background:#dff4ef;border-color:#80c8b7;box-shadow:0 4px 0 #b5e9dd}
+.placeballs{position:absolute;display:grid;align-content:center;justify-content:center;gap:1.5cqw;grid-template-columns:repeat(2,19cqw);inset:4% 10% 18%}
+.traybutton:not(.type0) .placeballs{top:12%;bottom:12%}
+.placeballs:is(.pack5,.pack6){grid-template-columns:repeat(3,18cqw)}
+.placeballs:is(.pack7,.pack8){grid-template-columns:repeat(4,15.5cqw)}
+.placeballs:is(.pack9,.pack10){grid-template-columns:repeat(5,12.5cqw);gap:.9cqw}
+.token,.ghost{position:relative;display:block;width:100%;aspect-ratio:1;filter:drop-shadow(0 2px 1px #260d4140);border-radius:50%}
+.token svg{width:100%;height:100%;display:block}
+.ghost{border:1.5px dashed #63436a;background:#fff9}
+.ball0{background:radial-gradient(ellipse at 32% 22%,white 0% 6%,transparent 12%),radial-gradient(circle at 34% 26%,#94ffff 0%,#1bd5d2 24%,#177bbd 66%,#243776 88%);box-shadow:inset 0 -2px 3px #334084}
+.ball0:before{content:"";position:absolute;inset:12% 27%;border-right:.18em solid #b5ffedbb;transform:rotate(38deg);border-radius:50%}
+.ball3{background:radial-gradient(circle at 38% 30%,#794739 0% 7%,transparent 8%),radial-gradient(circle at 43% 72%,#643434 0% 6%,transparent 8%),radial-gradient(circle at 75% 48%,#724035 0% 8%,transparent 9%),radial-gradient(circle at 38% 30%,#ffda79,#cd7528);box-shadow:inset 0 -2px 2px #b26021}
+.ball4{background:#6e4adb;box-shadow:inset 0 2px 3px #b59cff,inset 0 -3px 3px #4832b3}
+.w-lines{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;width:min(100%,360px);padding:10px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.w-lines.dense{width:min(100%,278px);gap:3px}
+.w-lines>span{display:block;position:relative;line-height:1}
+.w-lines .newball{background:#ddf0e2;outline:2px solid #75c898;border-radius:50%}
+.w-lines .crossed i{opacity:.3}
+.w-lines .crossed:after{content:"";position:absolute;left:2%;right:2%;height:2px;background:#57334a;transform:rotate(-50deg);top:50%}
+.w-custom{color:var(--sub);justify-content:center;font-size:.9em;font-weight:700;min-height:34px;text-align:center;gap:.45em;flex-wrap:wrap}
+.w-custom button{min-height:35px}
+.w-custom button.mini{width:36px;padding:0;background:var(--soft)}
+.w-custom button.mini:hover{background:#e3dafb}
+.w-pattern,.w-result{font-weight:700;color:var(--accent);text-align:center;line-height:1.24;font-size:clamp(1.3em,2.05vw,2em)}
+.w-result svg{display:inline;width:1em;height:1em;vertical-align:-.08em;margin-right:8px;color:#0c805e}
+.w-result small{display:block;font-size:.76em;margin-top:8px}
+.w-reason,.w-next,.w-tools{justify-content:center;flex-wrap:wrap}
+.w-reason{padding:14px var(--pad) 0}
+.w-reason button.roundchoice{border:1px solid #bfa7ff;background:var(--soft);min-width:3.6em;font-size:1em}
+.w-reason button.roundchoice:hover{background:#e4dcfe}
+.w-next{margin-top:17px}
+#w-answer{padding-top:clamp(12px,2vh,25px)}
+#w-check{width:var(--cw);padding:0 .7em}
+.w-tools{gap:6px;padding:8px 8px 13px}
+.w-tools button{gap:7px}
+.w-tools [data-w=hint] svg{color:#805b20;fill:#ffdd85}
+.w-tools svg{width:1.23em}
+.outlined{border:1.5px solid var(--line);background:var(--card);color:var(--accent);padding:.6em 1.15em}
+.outlined:hover{background:var(--soft);border-color:#b9a2ff}
+.w-next button{min-height:48px}
+#w-panel{width:min(94vw,38rem)}
+#w-panel[data-kind=report]{width:min(94vw,50rem)}
+#w-close{border-radius:50%;width:42px;height:42px;padding:0;min-height:42px;background:var(--soft);flex:none}
+#w-panel :is(input,textarea,select){border-radius:12px;color:var(--ink);font:inherit;border:1.5px solid var(--line);background:var(--card);padding:.66em;min-height:44px;min-width:0;max-width:100%}
+#w-panel :is(textarea,input):focus-visible,#w-panel select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#w-panel textarea{width:100%;resize:vertical;display:block;line-height:1.42;margin:10px 0 6px}
+.w-voice,.w-samples{flex-wrap:wrap;font-size:.94rem}
+.w-voice label{font-weight:bold}
+.w-voice .outlined{margin-left:auto}
+.w-samples{margin:12px 0 6px;color:var(--sub);gap:6px}
+.w-samples button{padding:.3em .65em;min-height:38px}
+.w-editor :is(small,.w-small),.report>small{font-size:.86rem;color:var(--sub);display:block;line-height:1.45}
+.w-editor details{margin-top:11px;border-top:1px solid var(--line)}
+.w-editor summary{cursor:pointer;padding:14px 0 6px;font-weight:bold;color:var(--accent)}
+.w-editor details label{display:flex;flex-direction:column;gap:6px;font-weight:bold;margin:10px 0}
+.w-params{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px}
+.w-params label{min-width:0}
+#w-status:not(:empty){position:sticky;bottom:0;padding:12px;background:var(--ink);color:var(--card);border-radius:14px}
+.w-note{padding:18px;border-radius:16px;background:#edf8f3;margin:16px 0;line-height:1.46}
+.w-note p{font-size:1.12rem;color:#16483f;margin:10px 0}
+.w-pickop{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w-pickop b{font-size:1.35em}
+.r-switch,.r-top{justify-content:space-between;flex-wrap:wrap}
+.r-switch>div{border:1px solid var(--line);border-radius:15px;gap:3px;padding:3px}
+.r-switch button{border-radius:12px;padding:0 16px;min-height:40px}
+#w-panel .r-switch button[aria-pressed=true]{background:var(--button);color:white}
+.r-switch label>svg{color:var(--accent)}
+.r-empty{text-align:center;padding:35px 12px}
+.r-empty svg{width:56px;height:56px;margin:0 auto 22px;color:var(--accent)}
+.r-top{margin:22px 0 12px}
+.r-top b{font-size:1.21rem;letter-spacing:-.025em}
+.r-top span,.r-row small{color:var(--sub);font-size:.87rem}
+.r-numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.r-numbers>div,.r-row>b{background:var(--soft);color:var(--accent);border-radius:14px;padding:13px;font-size:.9em;font-weight:bold;line-height:1.28;overflow-wrap:anywhere}
+.r-numbers strong{display:block;font-size:1.85rem}
+.report .solo,.report .retry{background:#e4f6ed;color:#0a674f}
+.report .model{background:#fff3db;color:#805005}
+.report .open{background:#f1f0f3;color:#4f4b65}
+.r-insight,.r-tomorrow{margin:16px 0;padding:18px 20px;border-radius:17px;border:1px solid var(--line)}
+.r-insight p,.r-tomorrow p{margin:5px 0;color:var(--ink)}
+.r-insight b{display:block;margin-top:10px;font-size:.94em;color:#196351;white-space:pre-wrap}
+.r-tomorrow{background:#edf9f2;border:none;color:#165641}
+.r-tomorrow .outlined{font-size:.94em;color:#195a48;margin:8px 0 0;min-height:42px}
+.r-table{padding:7px 0}
+.r-table h3{margin-bottom:6px}
+.r-row{display:flex;gap:13px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:.97em}
+.r-row>div{flex:1}
+.r-row div b{display:block;font-size:1.1em;margin-block:3px}
+.r-id{width:1.75em;height:1.75em;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:bold}
+.r-row>b{max-width:34%;padding:7px 11px;text-align:center}
+.report .r-warning{font-size:.88rem;margin:10px 0}
+#w-panel .report .w-next{justify-content:flex-end}
+@media(min-width:861px) and (min-aspect-ratio:11/10){
+  [data-tutor=on]:not([data-focus=on]) main{grid-template-columns:min(51vw,855px) min(33vw,570px);margin-left:6.25vw;margin-right:5vw;padding-block:2vh}
+  [data-tutor=on] #scene{background-position:76% 32%}
+  [data-tutor=on] .guide{margin-bottom:0}
+  [data-type=larger] .w-head,[data-type=large] .w-head{flex-wrap:wrap}
+  [data-tutor=on][data-focus=on] .guide{order:-1}
+}
+@media(max-height:790px) and (min-width:861px){
+  .w-head{padding-block:15px 11px}
+  .w-sheet{padding-block:15px 10px;gap:10px}
+  .w-tools{padding-block:5px 8px}
+  .w-trays .traybutton{max-width:135px}
+  .w-custom{min-height:28px}
+  .w-reason{padding-top:11px}
+  #lesson{--h:48px}
+}
+@media(max-width:1150px){
+  #lesson{--pad:21px}
+  .w-tools button,.w-head button{padding-inline:.65em}
+  .w-tools{gap:0}
+  .w-head{gap:5px}
+  .w-head>div:last-child{gap:3px}
+  #w-check svg{display:none}
+}
+@media(max-width:960px){
+  .w-head h1{font-size:1.4rem}
+  .w-head .w-own span{display:none}
+  .w-tools button{font-size:.88em}
+  .w-trays{row-gap:5px}
+}
+@media(max-width:860px),(max-aspect-ratio:11/10){
+  #lesson{border-radius:24px;--pad:clamp(14px,4vw,24px)}
+  .w-head{padding-block:12px}
+  .w-head .w-own span{display:inline}
+  .w-tools{padding:6px}
+  .w-trays .traybutton{max-width:128px}
+  #w-text{font-size:1.18em}
+  .w-sheet{gap:11px;padding-block:15px 10px}
+  .w-next{margin-top:12px}
+  .w-head button{font-size:.85em}
+  #switchpage{padding:.1em .74em;font-size:.85rem}
+}
+@media(max-width:620px){
+  #w-nav button{gap:5px;font-size:.94em}
+  #w-nav button .icon{width:1.18em}
+  .w-tools button{padding-inline:7px;font-size:.82em;gap:4px}
+  .w-head .w-own span{display:none}
+  .w-heading small{font-size:.78em}
+  #w-text{font-size:1.09em}
+  .w-custom{font-size:.84em}
+  .w-reason{gap:6px}
+  .w-reason button{min-height:39px;font-size:.88em!important}
+  #lesson .answer-row{--cw:6.25em;gap:7px}
+  #lesson .field{padding-right:40px}
+  #lesson .field input{font-size:1rem}
+  #lesson .field input::placeholder{font-size:.87em}
+  #w-check{padding-inline:5px;font-size:.92em}
+  #lesson .mic{right:calc(var(--cw) + 2px)}
+  #lesson .formula{font-size:clamp(1.64rem,8vw,2.8rem)}
+  .w-next button{font-size:.9em;padding-inline:.88em}
+  .r-numbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .r-numbers>div{font-size:.83em;padding:9px}
+  .r-row{gap:7px;flex-wrap:wrap}
+  .r-row>b{max-width:none;font-size:.84em;padding:6px 9px}
+  .r-row>div{min-width:78%}
+  .r-row>b{margin-left:2.55em}
+  .r-insight,.r-tomorrow{padding:13px}
+  .w-params{grid-template-columns:1fr 1fr;gap:5px}
+  .w-params label:nth-child(2){grid-area:2/1/3/3}
+  .w-voice .outlined{margin:0}
+  .w-samples{font-size:.84rem}
+  .w-pickop button{flex-wrap:wrap;gap:3px;padding-inline:.35em}
+  .w-note{padding:13px}
+  #room footer .mode{order:3;flex-direction:row;align-items:center;justify-content:center;width:100%;margin-top:5px;gap:8px}
+  #room footer{gap:5px}
+  #room footer .new{order:1}
+  #room footer .mode small{max-width:none}
+}
+@media(max-width:540px){
+ :is([data-type=large],[data-type=larger]) #lesson .mic{right:5px;top:26px}
+ :is([data-type=large],[data-type=larger]) #w-check{width:100%}
+ #lesson .w-tools button svg{display:none}
+ .w-pattern{font-size:1em}
+ [data-type=larger] #w-nav .icon,[data-type=large] #w-nav .icon{display:none}
+}
+@media(max-width:400px){
+ #w-nav button .icon{display:none}
+ #w-nav button{padding-inline:4px}
+ .w-head h1{font-size:1.25rem}
+ .w-head button{gap:5px}
+ .w-head button svg:first-child{width:1.16em}
+ .w-voice{font-size:.88em}
+ #switchpage,.new{font-size:.8rem}
+ .w-tools button{font-size:.78em}
+ .r-switch>div,.w-voice{flex-wrap:wrap}
+ .r-switch button{padding-inline:9px}
+ .w-custom{font-size:.8em}
+}
+@media(max-width:350px){
+ #lesson{--pad:11px}
+ .w-head h1{font-size:1.15em}
+ [data-type=regular] #w-nav button{font-size:.83em}
+ .w-tools button{padding-inline:5px}
+ .w-trays.group10,.w-trays.group9{column-gap:1%}
+ .w-trays .traybutton{min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root:not([data-motion=off]) .placeballs .token:last-child{animation:w-place .22s ease-out}
+}
+@keyframes w-place{from{transform:scale(.7) translateY(-18%);opacity:.5}to{transform:none;opacity:1}}
+.switches{justify-self:center;display:flex;align-items:center;gap:6px}
+#report-base{padding:0;width:44px}
+#report-base svg{width:1.32em}
+#w-panel,#w-panel button,#w-panel h2,#w-panel p{overflow-wrap:anywhere}
+#w-panel :is(button,h2,.w-voice>*,.r-row>*,.r-switch>*){min-width:0}
+#w-panel .w-next button,.r-tomorrow button{flex-wrap:wrap}
+#w-panel .r-tomorrow .outlined{max-width:100%}
+#w-panel .r-switch label{max-width:100%}
+#w-panel .w-params label select{width:100%}
+@media(max-width:415px){
+ #w-panel{padding:14px}
+ #w-panel .r-switch>div{max-width:100%}
+ #w-panel .r-switch>div button{font-size:.9em}
+ #w-panel .dialog-head h2{font-size:1.2rem}
+ .switches{gap:4px}
+ #switchpage{padding:.1em .56em}
+ #switchpage svg{display:none}
+ #report-base{width:39px}
+ #room footer .new{font-size:.78rem}
+}
+.r-tomorrow p.pair{display:flex;align-items:flex-start;gap:10px;line-height:1.45;margin:10px 0}
+.pair span{padding:3px 4px;color:#0f654d;background:white;border-radius:6px;min-width:30px;text-align:center;font-size:.81em;font-weight:700}
+.r-tomorrow p.pair[lang]{border-top:1px solid #cce2d6;padding-top:12px}
+.w-isolate .traybutton:first-child{box-shadow:0 0 0 2px var(--accent);background:#eee9ff}
+.w-isolate .traybutton:not(:first-child) .traywrap{opacity:.59}
+.w-isolate .traybutton:not(:first-child):hover .traywrap{opacity:1}
+#w-panel .w-voice [aria-pressed=true]:after{content:" · Stopp"}
 </style>
   
 </head>
 <body>
   <div id="room">
     <div id="scene" role="img" aria-label="Cameron, digitale Lernbegleiterin am Laptop"><div id="live2d"></div></div>
-    <a class="skip" href="#answer">Zur Aufgabe springen</a>
+    <a class="skip" href="#w-input">Zur Aufgabe springen</a>
     <header>
       <button class="brand" data-open="info" aria-label="Über léieren.">
         <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1MCI+CjxwYXRoIGZpbGw9IiNiOWFjZmYiIGQ9Ik0xIDE1UTE1IDE2IDI2IDI1TDI3IDQ3UTE4IDQwIDQgMzlRMSAzOSAxIDM2WiIvPgo8cGF0aCBmaWxsPSIjZmZmIiBkPSJNNyA4UTE4IDggMjYgMTlWNDJRMTkgMzUgNyAzNFpNNDkgOFEzOCA4IDMwIDE5VjQyUTM3IDM1IDQ5IDM0WiIvPgo8cGF0aCBmaWxsPSIjZDJjYWZmIiBkPSJNNTUgMTVRNDEgMTYgMzAgMjVMMjkgNDdRMzggNDAgNTIgMzlRNTUgMzkgNTUgMzZaIi8+CjxwYXRoIGZpbGw9IiNmZmRhNzYiIGQ9Ik0yOCAwUTI5IDggMzcgOVEyOSAxMCAyOCAxOFEyNyAxMCAxOSA5UTI3IDggMjggMFoiLz4KPC9zdmc+Cg==" alt=""><span><strong>léieren<span>.</span></strong><small>The Art of Learning</small></span>
       </button>
-      <nav aria-label="Lernumgebung">
+      <nav id="base-nav" aria-label="Lernumgebung" hidden>
         <button id="level" data-open="levels" aria-haspopup="dialog"></button>
         <button id="subject" data-open="subjects" aria-haspopup="dialog"></button>
         <button id="language" data-open="languages" aria-haspopup="dialog"></button>
+      </nav>
+      <nav id="w-nav" aria-label="Nachhilfe">
+        <button data-w="editor"><span data-symbol="pen"></span>Hausaufgabe</button>
+        <button data-w="practice"><span data-symbol="book"></span>Üben</button>
+        <button data-w="report" id="w-report">Lernbericht</button>
       </nav>
       <div class="tools">
         <button id="focus" data-symbol="focus" title="Fokusmodus" aria-label="Fokusmodus" aria-pressed="false"></button>
@@ -509,7 +783,8 @@ dialog button[aria-pressed=true],dialog button:not(.primary):hover{background:va
       </div>
     </header>
     <main>
-      <section id="board" aria-labelledby="title">
+      <section id="lesson" aria-labelledby="w-title"></section>
+      <section id="board" hidden aria-labelledby="title">
         <div class="board-head">
           <div class="heading"><span id="motif" aria-hidden="true"></span><div><small id="topic"></small><h1 id="title"></h1></div></div>
           <div id="progress"></div>
@@ -545,13 +820,17 @@ dialog button[aria-pressed=true],dialog button:not(.primary):hover{background:va
     </main>
     <footer>
       <button class="mode" data-open="info" id="mode"></button>
-      <span class="motto" lang="lb">Léier an dengem Rhythmus.</span>
+      <div class="switches"><button class="new worlds-back" id="switchpage" data-w="switch"></button><button class="new" id="report-base" hidden data-w="report" title="Lernbericht" aria-label="Lernbericht"></button></div>
       <button class="new" data-open="restart"><span data-symbol="refresh"></span>Neue Session</button>
     </footer>
   </div>
   <dialog id="dialog" aria-labelledby="dialog-title">
     <div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" data-symbol="close" title="Schließen" aria-label="Schließen"></button></div>
     <div id="dialog-content"></div>
+  </dialog>
+  <dialog id="w-panel" aria-labelledby="w-caption">
+    <div class="dialog-head"><h2 id="w-caption"></h2><button id="w-close" data-w="close" data-symbol="close" aria-label="Schließen"></button></div>
+    <div id="w-body"></div><div id="w-status" role="status"></div>
   </dialog>
   <div id="status" role="status" aria-atomic="true"></div>
   <noscript>Zum Üben muss JavaScript aktiviert sein. Die Demo läuft ohne KI und ohne Registrierung.</noscript>
@@ -602,7 +881,7 @@ function normalizedAnswer(raw,step) {
 
 return {normalizedAnswer};})();
 modules["src/config/catalog.js"]=(()=>{
-const version = '0.1.0';
+const version = '0.2.0';
 const levels = [
   ['2.1', 'Cycle 2.1', 'discovery'], ['2.2', 'Cycle 2.2', 'discovery'],
   ['3.1', 'Cycle 3.1', 'explorer'], ['3.2', 'Cycle 3.2', 'explorer'],
@@ -625,6 +904,66 @@ function getLevel(id) {
 }
 
 return {version,levels,subjects,languages,defaults,worlds,getLevel};})();
+modules["src/workshop/worlds.js"]=(()=>{
+// Observations from the original catalogue use only checked numeric answers or
+// entries matched to a curriculum choice. A new task has no row until used.
+const { normalizedAnswer }=modules["src/tutoring/match.js"];
+const { getLevel }=modules["src/config/catalog.js"];
+class WorldLog {
+  constructor(nextIndex){
+    this.nextIndex=nextIndex;
+    this.clear();
+  }
+  clear(){this.rows=[];this.step=null;}
+  capture(session,previous,action){
+    const {index,phase}=previous;
+    if(phase!=='ask')return;
+    const {unit,config,state}=session;
+    const step=unit.steps[index];
+    const isAnswer=action.type==='answer';
+    const value=isAnswer?normalizedAnswer(action.value,step):null;
+    const board=action.type==='piece';
+    const hint=['hint','other','only','strategy'].includes(action.type);
+    if(value===null&&!board&&!hint&&state.phase!=='model')return;
+    if(this.step!==step||this.rows.at(-1)?.outcome!=='open'||this.unit!==unit){
+      this.step=step;this.unit=unit;
+      this.rows.push({kind:'world',order:this.nextIndex(),level:getLevel(config.level).label,subject:config.subject,
+        lang:config.instruction,explain:config.explanation,number:index+1,unitKind:unit.kind,
+        expression:step.formula?((step.left&&unit.kind==='algebra'?step.left+'  /  ':'')+step.formula):'',
+        answer:step.answer,outcome:'open',attempts:0,first:null,math:0,moves:0,board:false});
+    }
+    const r=this.rows.at(-1);
+    r.explain=config.explanation;
+    if(r.lang!==config.instruction)r.translated=true;
+    if(board){r.moves++;r.board=true;return;}
+    if(value!==null){
+      r.attempts++;
+      if(r.first===null)r.first=value;
+    }
+    if(state.phase==='model')r.outcome='model';
+    else if(value===step.answer)r.outcome=r.board||r.math||r.translated||previous.help?'assisted':r.attempts===1?'solo':'retry';
+    else if(hint||isAnswer)r.math++;
+  }
+}
+
+return {WorldLog};})();
+modules["src/adaptive/visual.js"]=(()=>{
+const { worlds, getLevel }=modules["src/config/catalog.js"];
+
+// Theme choice never overwrites accessibility settings.
+function applyWorld(root, level, prefs) {
+  const {world} = getLevel(level);
+  const theme = worlds[world];
+  Object.assign(root.dataset, {
+    world, density:theme.density, navigation:theme.navigation,
+    ink:world === 'lab' && prefs.night ? 'dark' : 'light',
+    motion:prefs.calm ? 'off' : theme.motion, type:prefs.size,
+    space:prefs.space ? 'wide' : 'normal', focus:prefs.focus ? 'on' : 'off'
+  });
+  return theme;
+}
+
+return {applyWorld};})();
 modules["src/language/index.js"]=(()=>{
 const { languages }=modules["src/config/catalog.js"];
 
@@ -669,6 +1008,1274 @@ const ui = {
 };
 
 return {say,locale,localized,ui};})();
+modules["src/workshop/tasks.js"]=(()=>{
+// Trusted vocabulary. Only an index into this set may leave the input parser.
+const { say }=modules["src/language/index.js"];
+const ops=['mul','div','add','sub'];
+const signs={add:'+',sub:'−',mul:'×',div:'÷'};
+const tongues=['de','fr','lb'];
+const items=[
+  say(['Kisten','Kiste','Murmeln'],['boîtes','boîte','billes'],['Këschten','Këscht','Marbelen']),
+  say(['Körbe','Korb','Äpfel'],['paniers','panier','pommes'],['Kierf','Kuerf','Äppel']),
+  say(['Tüten','Tüte','Sterne'],['sachets','sachet','étoiles'],['Tuten','Tut','Stären']),
+  say(['Teller','Teller','Kekse'],['assiettes','assiette','biscuits'],['Telleren','Teller','Kichelcher']),
+  say(['Gruppen','Gruppe','Plättchen'],['groupes','groupe','jetons'],['Gruppen','Grupp','Steng'])
+];
+const seed={a:3,b:4,op:'mul',item:0,plain:false,lang:'fr'};
+function result({a,b,op}){
+  return ({add:a+b,sub:a-b,mul:a*b,div:a/b})[op];
+}
+function valid(t){
+  if(!t||!ops.includes(t.op)||!tongues.includes(t.lang)||typeof t.plain!=='boolean'||!Number.isInteger(t.item)||!items[t.item])return false;
+  const {a,b,op}=t, y=result(t);
+  if(![a,b,y].every(n=>Number.isInteger(n)&&n>=0&&n<=100)||a<2||b<2)return false;
+  return op==='div'? b<=10&&y>=2&&y<=10 : op!=='mul'||(a<=10&&b<=10);
+}
+function equation(t){return `${t.a} ${signs[t.op]} ${t.b}`;}
+function shape(t){
+  const each=t.op==='mul'?t.b:result(t), n=t.op==='mul'?t.a:t.b;
+  return {n,each,total:n*each,groups:t.op==='mul'||t.op==='div'};
+}
+// Phrase and meaning always come from the same translation entry. No raw text.
+function story(t,lang=t.lang){
+  const [boxes,box,balls]=items[t.item][lang],{a,b}=t;
+  const eachDE=['Jede Kiste','Jeder Korb','Jede Tüte','Jeder Teller','Jede Gruppe'][t.item];
+  const eachLB=['An all Këscht','An all Kuerf','An all Tut','Op all Teller','An all Grupp'][t.item];
+  const groupDE=['in jeder Kiste','in jedem Korb','in jeder Tüte','auf jedem Teller','in jeder Gruppe'][t.item];
+  const groupFR=t.item===3?'sur':'dans', preLB=t.item===3?'op':'an';
+  const page={
+    mul:say([`Es gibt ${a} ${boxes}. `,eachDE,` enthält ${b} ${balls}. Wie viele ${balls} sind es insgesamt?`],
+      [`Il y a ${a} ${boxes}. `,`Chaque ${box}`,` contient ${b} ${balls}. Combien y a‑t‑il ${t.item===2?'d’':'de '}${balls} en tout ?`],
+      [`Et ginn ${a} ${boxes}. `,eachLB,` sinn ${b} ${balls}. Wéi vill ${balls} sinn et am Ganzen?`]),
+    div:say([`Verteile ${a} ${balls} `,'gleichmäßig',` auf ${b} ${boxes}. Wie viele sind dann ${groupDE}?`],
+      [`On répartit ${a} ${balls} `,'à parts égales',` ${groupFR} ${b} ${boxes}. Combien y en a‑t‑il ${groupFR} chaque ${box} ?`],
+      [`Verdeel ${a} ${balls} `,'gläichméisseg',` op ${b} ${boxes}. Wéi vill sinn dann ${preLB} all ${box}?`]),
+    add:say([`Hier sind ${a} ${balls}. Es kommen `,'noch',` ${b} dazu. Wie viele sind es jetzt?`],
+      [`Il y a ${a} ${balls}. On en `,'ajoute',` ${b}. Combien y en a‑t‑il maintenant ?`],
+      [`Hei sinn ${a} ${balls}. Et kommen `,'nach',` ${b} dobäi. Wéi vill sinn et elo?`]),
+    sub:say([`Hier sind ${a} ${balls}. Wir nehmen ${b} weg. Wie viele `,'bleiben übrig','?'],
+      [`Il y a ${a} ${balls}. On en enlève ${b}. Combien en `,'reste','-t-il ?'],
+      [`Hei sinn ${a} ${balls}. Mir huelen der ${b} ewech. Wéi vill `,'bleiwen iwwreg','?'])
+  }[t.op][lang];
+  return {parts:page,key:page[1],text:t.plain?equation(t)+' = ?':page.join('')};
+}
+function gloss(t,lang){
+  const phrase={
+    mul:say(`für jede einzelne Gruppe, auch für die letzte`,`pour tous les groupes, un par un`,`fir all eenzel Grupp, och fir déi lescht`),
+    div:say('überall gleich viel, keiner bekommt mehr','la même quantité pour tout le monde','iwwerall d’selwecht vill'),
+    add:say('etwas kommt dazu','on en met en plus','et kënnt eppes dobäi'),
+    sub:say('was nach dem Wegnehmen noch da ist','ce qui est encore là après en avoir enlevé','dat, wat nach do ass, wann eppes fort ass')
+  }[t.op][lang];
+  return `« ${story(t).key} » = ${lang!==t.lang&&t.op==='mul'?story(t,lang).key+' · ':''}${phrase}.`;
+}
+// Select a new context and operands. Reduce complexity after a worked example.
+function nextTask(t,easy=false,plain=false,step=0){
+  const rotate=(value,max,k)=>2+((value-2+k)%(max-1));
+  const {n,each,groups}=shape(t),item=(t.item+1+step%3)%4;
+  for(let i=0;i<36;i++){
+    const max=easy?5:10, x=rotate(n,max,1+step+i), y=rotate(each,max,1+Math.floor(i/3));
+    const a=groups?(t.op==='div'?x*y:x):rotate(t.a,easy?17:58,3+i+step);
+    const b=groups?(t.op==='div'?x:y):rotate(t.b,Math.min(easy?8:28,t.op==='sub'?Math.max(3,a-1):32),2+i);
+    const target={...t,a,b,item,plain};
+    if(valid(target)&&result(t)!==result(target)&&a!==t.a&&b!==t.b)return target;
+  }
+  throw new RangeError('Keine passende Folgeaufgabe');
+}
+// A code encodes a task alone, never a learner or an observation. Mixed-radix
+// encoding with a check digit. This is a convenience code, not authentication.
+function taskCode(t){
+  if(!valid(t))throw new RangeError();
+  const id=(((tongues.indexOf(t.lang)*4+ops.indexOf(t.op))*5+t.item)*101+t.a)*101+t.b;
+  const str=String(id).padStart(6,'0');
+  return str.slice(0,3)+'-'+str.slice(3)+'-'+(id*7%11).toString(11).toUpperCase();
+}
+function decodeTask(code){
+  const s=code.trim().toUpperCase().replace(/[- ]/g,'');
+  if(!/^\d{6}[\dA]$/.test(s))return null;
+  let v=Number(s.slice(0,6));
+  if(v*7%11!==parseInt(s[6],11))return null;
+  const take=k=>{const digit=v%k;v=Math.floor(v/k);return digit;};
+  const b=take(101),a=take(101),item=take(5),op=ops[take(4)],lang=tongues[v];
+  const t={a,b,item,op,lang,plain:false};
+  return valid(t)?t:null;
+}
+
+return {ops,signs,tongues,items,seed,result,valid,equation,shape,story,gloss,nextTask,taskCode,decodeTask};})();
+modules["src/workshop/parse.js"]=(()=>{
+// Constrained, multilingual semantic parser. Observations never include input text.
+// Recognises two quantities, their roles and an operation. Requires confirmation.
+const { classify, normalize }=modules["src/safety/input.js"];
+const { valid, decodeTask, tongues }=modules["src/workshop/tasks.js"];
+const fold=v=>normalize(v).normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss');
+const digits=new Map();
+const add=(word,n)=>digits.set(fold(word).replace(/[ -]/g,''),n);
+const units={
+  de:'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn',
+  fr:'zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf',
+  lb:'null eent zwee dräi véier fënnef sechs siwen aacht néng zéng eelef zwielef dräizéng véierzéng fofzéng siechzéng siwwenzéng uechtzéng nonzéng'
+};
+for(const [lang,list] of Object.entries(units)){
+  const words=list.split(' ');
+  words.forEach(add);
+  const tens=({de:'zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig',fr:'vingt trente quarante cinquante soixante soixante quatre-vingt quatre-vingt',lb:'zwanzeg drësseg véierzeg fofzeg sechzeg siwwenzeg uechtzeg nonzeg'})[lang].split(' ');
+  for(let n=20;n<100;n++){
+    const d=Math.floor(n/10),u=n%10,ten=tens[d-2];
+    if(lang==='fr'){
+      const r=u+([7,9].includes(d)?10:0);
+      add(ten+(u===1&&d<8?'et':'')+(r?words[r]:''),n);
+    }else{
+      const first=lang==='de'&&u===1?'ein':lang==='lb'&&u===1?'een':words[u];
+      add((u?first+(lang==='de'?'und':'an'):'')+ten,n);
+    }
+  }
+}
+for(const [n,words] of [[100,'cent honnert hundert einhundert'],[80,'quatre-vingts'],[2,'zwou zwo'],[1,'ein een eent']])
+  for(const word of words.split(' '))add(word,n);
+function numbers(text){
+  let s=fold(text);
+  s=s.replace(/\b(?:quatre[ -]vingts?|vingt|trente|quarante|cinquante|soixante|dix)(?:[ -]et)?(?:[ -](?:dix[ -](?:sept|huit|neuf)|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize))?\b/g,w=>digits.has(w.replace(/[ -]/g,''))?digits.get(w.replace(/[ -]/g,'')):w);
+  return s.replace(/\b[a-z]+\b/g,w=>digits.has(w)?String(digits.get(w)):w);
+}
+function risk(raw){
+  const key=classify(raw);
+  return ['privacy','redirect','safety','bond','knowledge'].includes(key)?key:null;
+}
+function answerNumber(raw){
+  const s=numbers(raw).replace(/[.!?]$/,'').trim();
+  const match=s.match(/^(?:(?:es sind|das sind|das ergibt|ich glaube|il y a|il en reste|ca fait|c'est|et sinn|dat sinn|dat ass|ech mengen|d'resultat ass) )?(\d{1,3})(?: (?:billes?|murmeln?|marbelen|apfel|pommes|appel|etoiles|staren|sterne|kekse|biscuits|kichelcher|jetons|plattchen|steng|en tout|insgesamt))?$/);
+  return match?Number(match[1]):null;
+}
+const itemTerms=[/boite|kist|kesch|schachtel|karton|murmeln?|billes?|marbel/,/korb|korbe|kierf|kuerf|panier|apfel|appel|pomme/,/tute|tut\b|tuten|sachet|sterne?|staren|etoile/,/teller|assiette|keks|biscuit|kichel/];
+const operator={'×':'mul','+':'add','-':'sub','÷':'div'};
+function detect(s,fallback){
+  if(/\b(chaque|il y a|combien|fois|repartit|donne|contient|en tout|partage|enleve|reste|ajoute|paquets|eleves|enfants|objets|sur|fois|divise|dans|billes|pommes|boites|panier|deux|trois|quatre|cinq|sept|huit|neuf|vingt)\b/.test(s))return 'fr';
+  if(/\b(wei vill|et ginn|et sinn|am ganzen|iwwreg|an all|op all|glaichmeisseg|ewech|dobai|verdeelen|kescht|keschten|marbelen|mol|gedeelt|zwou|zwee|drai|veier|fennef|zwanzeg)\b/.test(s))return 'lb';
+  if(/\b(es gibt|wie viele?|jeweils|jed\w*|kisten|murmeln|insgesamt|gleichmassig|bleiben|mal|zwei|drei|vier|funf|sieben|zwanzig|geteil\w*|zusammen|enthalt|sind)\b/.test(s))return 'de';
+  return fallback;
+}
+function analyse(raw,choice='fr'){
+  if(!tongues.includes(choice)||typeof raw!=='string'||raw.length>240)return {error:'format'};
+  if(/^\d{3}-\d{3}-[\daA]$/.test(raw.trim())){
+    const task=decodeTask(raw);
+    return task?{task,code:true}:{error:'badcode'};
+  }
+  const rejected=risk(raw);
+  if(rejected)return {error:rejected};
+  const source=fold(raw),lang=detect(source,choice);
+  const norm=numbers(raw), calc=norm.replace(/(?:divise par|geteilt durch|gedeelt duerch|dividiert durch)|\b(?:durch|duerch)\b|[:/]/g,'÷')
+    .replace(/\b(?:mal|mol|fois)\b|[·*]|(?<=\d)\s*x(?=\s*\d)/g,'×').replace(/\bplus\b/g,'+').replace(/\b(?:minus|moins)\b|−/g,'-');
+  const formula=calc.match(/^(?:(?:was ist|was ergibt|rechne|wie viel ist|combien font|combien fait|calcule|wei vill ass|wat ass|wieviel ist) )?(\d{1,3})\s*([×÷+\-])\s*(\d{1,3})\s*=?\s*[?.!]?$/);
+  if(formula){
+    const task={a:+formula[1],b:+formula[3],op:operator[formula[2]],lang,item:4,plain:true};
+    return valid(task)?{task}:{error:'range'};
+  }
+  const s=norm;
+  if(/\d[.,]\d|-\s*\d|\d\s*[%€]|[=÷×+]/.test(s))return {error:'format'};
+  const matches=[...s.matchAll(/\d+/g)].filter(m=>m[0]!=='1'||!/^1 (classe|ecole|sac|boite|garten|klasse|raum|kiste|korb|teller)\b/.test(s.slice(m.index)));
+  if(matches.length!==2)return {error:'format'};
+  let [a,b]=matches.map(m=>Number(m[0]));
+  const itemIndex=itemTerms.findIndex(reg=>reg.test(source));
+  const item=itemIndex===-1?4:itemIndex;
+// A question about the size of one group signals division. A stated
+  // amount *per* group plus a question about the total signals multiplication.
+  // German "je" must not turn a French first-person sentence into a product.
+  const tail=s.slice(matches[1].index);
+  const perQuestion=/(?:combien|wie viel\w*|wei vill)[^?!.]{0,60}\b(?:par|chacun\w*|chaque|je|pro|jede\w*|all)\b/.test(tail);
+  const sharing=perQuestion||/gleichmassig|zu gleichen teilen|a parts egales|(?:repart|partag|verteil|verteel|verdeel|aufteil)\w*|glaichmeisseg|divis\w*|egalement entre|teilen sich|deelen sech|entre \d+ (?:enfants|amis|eleves)|(?:teil\w*|deel\w*) .+ (?:auf|op|durch|unter)/.test(s);
+  const repeated=/\b(jede\w*|jeweils|pro|chaque|chacune?|an all|op all|all keiers|mat jee|jee|a je|a raison de|par (?:sachet|jour|semaine|boite|personne|enfant|groupe|panier|eleve|paquet|rang\w*|table|assiette|sac|page|ligne)|all (?:kand|kesch\w*|grupp|kuerf|tut|teller))\b|(?:boites|sachets|paquets|paniers|groupes|rangees|assiettes|sacs) de |(?:kisten|gruppen|tuten|korbe|reihen|packungen) (?:mit|zu) /.test(s)||(lang!=='fr'&&/\bje\b/.test(s));
+  const removed=/enlev|reste|perd|vend|mange|\bdonn\w* \d|(?:gibt|gebe|gibst) .{0,24} ab|verschenk|verkauf|verlier|verlor|weg|ubrig|weniger|zieht .+ ab|bleib|iwwreg|ewech|bleiw|moins|retire|utilise|davon/.test(s);
+  const extra=/ajout|gagne|en plus|recoi\w*|dazu|hinzu|bekomm\w*|erhalt\w*|geschenkt|mehr|dobai|kritt|zousatzlech|weider|kr[eé]ien|nach \d|noch \d|achete|kauf/.test(s);
+  const together=/(insgesamt|zusammen|en tout|au total|am ganzen|zesummen)/.test(s);
+  const between=s.slice(matches[0].index,matches[1].index);
+  const joint=/\b(und|et|an)\b/.test(between);
+  let op=null;
+  const allocation=/\b(?:recoi\w*|bekomm\w*|kritt|erhalt\w*|kauf\w*|achete)\b/.test(s);
+  if(sharing&&!removed&&(!extra||allocation))op='div';
+  else if(repeated&&!removed&&(!extra||allocation))op='mul';
+  else if(!repeated&&!sharing&&removed&&!extra)op='sub';
+  else if(!repeated&&!sharing&&!removed&&(extra||(joint&&together)))op='add';
+  // If containers are stated first for sharing or second for multiplication,
+  // swap roles. Confirmation always shows the standardised restatement.
+  const groupFirst=/^\d+ (?:boite|kist|kesch|schachtel|karton|korbe|kierf|panier|tute|sachet|teller|assiette|gruppe|groupe|kinder|kanner|enfants|tische|tables|rang|reihen|eleves|personnes|paquets)/.test(between);
+  const groupSecond=/^\d+ (?:boite|kist|kesch|schachtel|karton|korbe|kierf|panier|tute|sachet|teller|assiette|gruppe|groupe|kinder|kanner|enfants|tische|tables|rang|reihen|eleves|personnes|paquets)/.test(s.slice(matches[1].index));
+  if(op==='sub'&&/^(?:je donne|j'enleve|je retire|on retire|on enleve) \d+ [^.!?]{0,20}sur \d+/.test(s))[a,b]=[b,a];
+  if((op==='div'&&groupFirst&&!groupSecond)||(op==='mul'&&groupSecond&&!groupFirst))[a,b]=[b,a];
+  if(!op)return {error:'unclear',a,b,item,lang};
+  const task={a,b,item,lang,op,plain:false};
+  return valid(task)?{task}:{error:'range',a,b,item,lang};
+}
+
+return {numbers,risk,answerNumber,analyse};})();
+modules["src/workshop/lesson.js"]=(()=>{
+const { seed, valid, nextTask, result, shape, story, tongues }=modules["src/workshop/tasks.js"];
+const { risk, answerNumber, numbers }=modules["src/workshop/parse.js"];
+const { classify }=modules["src/safety/input.js"];
+
+function probe(t){
+  // Identifying a quantity and calculating the total are distinct actions.
+  return t.op==='div'||t.op==='add'?t.a:t.b;
+}
+function solution(t) {
+  const {a,b,op}=t, y=result(t);
+  if(op==='mul')return Array(a).fill(b).join(' + ')+' = '+y;
+  if(op==='div')return Array(b).fill(y).join(' + ')+' = '+a;
+  const first=op==='add'?10-a%10:a%10||10;
+  if(b>first)return `${a} ${op==='add'?'+':'−'} ${first} ${op==='add'?'+':'−'} ${b-first} = ${y}`;
+  return `${a} ${op==='add'?'+':'−'} ${b} = ${y}`;
+}
+const newRecord=(task,kind)=>({
+  ...task,kind,attempts:0,first:null,outcome:'open',word:false,wordKey:null,wordLang:null,math:0,board:false,moves:0,
+  comparison:null,identified:false,probes:0,explain:null,translated:false,plus:false
+});
+class Lesson {
+  constructor(nextIndex=()=>0){this.nextIndex=nextIndex;this.reset();}
+  reset(){
+    this.history=[];
+    this.current=null;
+    this.explain='lb';
+    this.begin(seed,'start');
+  }
+  begin(t,kind='own'){
+    if(!valid(t)||!['own','start','practice','transfer','code'].includes(kind))throw new RangeError();
+    if(this.current?.touched)this.history.push(this.fact());
+    this.last=null;
+    this.task={...t};
+    this.current=newRecord(t,kind);
+    this.current.touched=false;
+    this.message=kind==='transfer'?'transfer':'intro';
+    this.special=null;
+    this.stage='ask';
+    this.visible=kind!=='transfer'&&!t.plain;
+    this.clearBoard();
+  }
+  get done(){return this.current.outcome!=='open';}
+  get rows(){return this.current.touched?[...this.history,this.fact()]:[...this.history];}
+  fact(){
+    const {touched,...record}=this.current;
+    if(record.comparison)record.comparison=Object.freeze({...record.comparison});
+    return Object.freeze({...record,explain:record.explain||this.explain});
+  }
+  clearBoard(){
+    this.piles=Array(shape(this.task).groups?shape(this.task).n:1).fill(0);
+    this.moves=[];
+  }
+  touch(){
+    const c=this.current;
+    if(!c.touched)c.order=this.nextIndex();
+    c.touched=true;
+    c.explain=this.explain;
+    this.special=null;
+  }
+  language(key,value){
+    if(!['lang','explain'].includes(key)||!tongues.includes(value))throw new RangeError();
+    if(key==='explain')this.explain=value;
+    else if(this.task.lang!==value){
+      if(this.current.touched&&!this.done&&!this.task.plain)this.current.translated=true;
+      this.task.lang=value;
+      if(!this.current.touched)this.current.lang=value;
+    }
+  }
+  next(plain=false,kind='transfer'){
+    const c=this.current;
+    const easy=c.outcome==='model'||c.math>1||c.attempts>=3;
+    this.begin(nextTask(this.task,easy,plain,this.history.length+(c.comparison?2:0)),c.touched?kind:'practice');
+  }
+  compare(){
+    if(this.done||this.task.plain||this.current.comparison?.solved)return;
+    const c=this.current;
+    this.touch();
+    if(!c.comparison){
+      const other=nextTask(this.task,false,true,this.history.length);
+      c.comparison={op:other.op,a:other.a,b:other.b,attempts:0,solved:false};
+    }
+    this.message='compare';
+    this.stage='compare';
+  }
+  resume(){
+    this.special=null;
+    this.stage='ask';this.message='intro';
+  }
+  showBoard(){
+    if(this.done)return;
+    this.touch();
+    this.stage='ask';
+    this.visible=true;
+    this.current.board=true;
+    this.message='board';
+  }
+  move(index){
+    const t=this.task,{groups,total,each}=shape(t), count=this.moves.length;
+    if(this.done||!Number.isInteger(index)||!Object.hasOwn(this.piles,index))return;
+    if(this.stage==='probe')this.stage='ask';
+    this.showBoard();
+    if((groups&&count>=total)||(!groups&&count>=t.b)||this.piles[index]>=(t.op==='div'?10:groups?each:t.b)){
+      this.message=this.boardReady?'ready':t.op==='div'?'even':'full';
+      return;
+    }
+    this.piles[index]++;
+    this.current.moves++;
+    this.moves.push(index);
+    if(this.boardReady)this.message='ready';
+    else if(t.op==='div'&&this.moves.length===t.a)this.message='even';
+    else if(t.op==='mul'&&this.piles[index]===each)this.message='full';
+  }
+  get boardReady(){
+    const {groups,each}=shape(this.task);
+    return groups?this.piles.every(n=>n===each):this.piles[0]===this.task.b;
+  }
+  undo(){
+    if(this.done)return;
+    if(this.moves.length)this.piles[this.moves.pop()]--;
+    this.message='board';
+    this.special=null;
+  }
+  word(){
+    if(this.done||this.task.plain)return;
+    this.touch();
+    this.current.word=true;
+    this.current.wordKey=story(this.task).key;
+    this.current.wordLang=this.explain;
+    this.stage='probe';
+    this.message='word';
+  }
+  askProbe(){
+    if(this.done||this.task.plain)return;
+    this.touch();this.stage='probe';this.message='probe';
+  }
+  hint(){
+    if(this.done)return;
+    this.touch();
+    const c=this.current;
+    c.math++;
+    this.visible=true;
+    c.board=true;
+    this.stage='ask';
+    if(c.math===1)this.message='one';
+    if(c.math===2)this.message='two';
+    if(c.math===3){
+      c.outcome='model';
+      this.message='worked';
+      this.fill();
+    }
+  }
+  fill(){
+    const {groups,each}=shape(this.task);
+    this.piles.fill(groups?each:this.task.b);
+  }
+  submit(raw){
+    if(this.done)return;
+    if(typeof raw!=='string'||raw.length>130){this.special='retry';return;}
+    const unsafe=risk(raw);
+    if(unsafe){this.special=unsafe;return;}
+    this.special=null;
+    const type=classify(raw);
+    const t=this.task, c=this.current;
+    const text=numbers(raw).replace(/[.?!]$/,'').trim();
+    if(this.stage==='compare'){
+      const v=answerNumber(raw);
+      if(v===null){this.special=type==='only'?'only':'retry';return;}
+      this.touch();
+      const p=c.comparison;
+      p.attempts++;
+      if(v===result(p)){
+        p.solved=true;
+        this.stage='ask';this.message='checked';
+      }else this.message='checkAgain';
+      return;
+    }
+    if(!t.plain&&(/chaque|chaqu[e]? boite|jed[eerm]|gl[aä]ich|egal(es)?|mot\b|wort|wuert|heescht|bedeutet|veut dire|comprends pas le|sprach/.test(text)||text===numbers(story(t).key)))return this.word();
+    if(type==='only'){this.special='only';return;}
+    if(type==='hint'||type==='other')return this.hint();
+    const sum=text.match(/^(\d+)\s*(?:\+|plus)\s*(\d+)$/);
+    if(sum&&[t.a,t.b].sort().join() === [+sum[1],+sum[2]].sort().join()){
+      this.touch();c.plus=true;
+      this.stage='ask';
+      if(t.op==='add'){this.message='plusRight';return;}
+      if(t.op==='mul'&&!t.plain)this.stage='probe';
+      this.message='plus';
+      return;
+    }
+    const value=answerNumber(raw);
+    if(value===null){this.special='retry';return;}
+    this.touch();
+    if(this.stage==='probe'&&!(value===result(t)&&probe(t)!==value)){
+      c.probes++;
+      if(probe(t)===value){
+        this.stage='ask';c.identified=true;
+        this.message='identified';
+      }else this.message=(value===t.a||value===t.b)?'roleMix':'recheck';
+      return;
+    }
+    c.attempts++;
+    if(c.first===null)c.first=value;
+    if(result(t)===value){
+      c.outcome=c.word||c.math||c.probes||c.translated||c.plus||c.board||c.comparison?'assisted':c.attempts===1?'solo':'retry';
+      this.stage='ask';
+      this.message='won';
+      this.fill();
+    }else{
+      this.last=value;
+      this.stage='reflect';
+      this.message='wrong';
+    }
+  }
+}
+
+return {probe,solution,Lesson};})();
+modules["src/workshop/prompts.js"]=(()=>{
+const { say, ui }=modules["src/language/index.js"];
+const { shape, story, gloss, result, equation }=modules["src/workshop/tasks.js"];
+const { solution, probe }=modules["src/workshop/lesson.js"];
+const labels={
+  ...ui,tryIt:say('Prüfen','Vérifier','Préiwen'),word:say('Wort erklären','Expliquer le mot','Wuert erklären'),
+  help:say('Rechenhilfe','Aide au calcul','Rechenhëllef'),start:say('Deine Aufgabe','Ton exercice','Deng Aufgab'),
+  transfer:say('Jetzt du','À toi de jouer','Elo du'),practice:say('Üben','Exercice','Üben'),
+  transferBtn:say('Ähnlich üben','Essayer un autre','Weider üben'),
+  side:say('Rechnung testen','Essai sans texte','Rechnung testen'),
+  compare:say('Ohne Text','Sans texte','Ouni Text'),
+  draw:say('Tafel nutzen','Afficher le tableau','Tableau weisen'),
+  back:say('Zur Aufgabe','Revenir','Zeréck'),report:say('Lernbericht','Bilan','Léierbericht'),
+  role:say('Zahlen klären','Relire les nombres','Zuele kucken'),
+  see:say('Tipp','Indice','Tipp'),again:say('Nochmal','Reprendre','Nach eng Kéier'),
+  reset:say('Tafel leeren','Effacer','Läschen'),undo:say('Zurück','Annuler','Zeréck'),
+  full:say('Voll','Plein','Voll'),remove:say('Eins weg','Enlever 1','Ee fort'),
+  place:say('Eins dazu','Ajouter 1','Een dobäi'),output:say('Ergebnis','Résultat','Resultat'),
+  probe:say('Zwischenfrage','Petit détour','Tëschefro'),checkStep:say('Zahl aus dem Text','Nombre du texte','Zuel aus dem Text')
+};
+function coach(l){
+  const t=l.task,{a,b,op,plain}=t,lang=l.explain;
+  const {n,each}=shape(t), answer=result(t);
+  const tr=(de,fr,lb)=>say(de,fr,lb)[lang];
+  const byOp=(mul,div,add,sub)=>({mul,div,add,sub})[op];
+  if(l.special)return ui[l.special][lang];
+  const board=byOp(
+    tr(`Tippe auf die Gruppen. Lege in jede ${b} Stück. Was kommt zusammen?`,`Touche les groupes. Mets ${b} objets dans chacun. Combien en tout ?`,`Tipp op d’Gruppen. Lee an all Grupp ${b} Stéck. Wéi vill sinn et zesummen?`),
+    tr(`Verteile alle ${a} Stück gleichmäßig. Gib jeder Gruppe erst einmal eins.`,`Distribue les ${a} objets. Donne d’abord un objet à chaque groupe.`,`Verdeel all ${a} Stéck. Gëff fir d’éischt all Grupp ee Stéck.`),
+    tr(`Die ersten ${a} sind schon da. Lege ${b} dazu. Eine volle Reihe hat zehn.`,`Tu en as déjà ${a}. Ajoutes-en ${b}. Une rangée complète en contient dix.`,`Du hues schonn ${a}. Lee der ${b} dobäi. Eng voll Rei huet zéng.`),
+    tr(`Streiche ${b} von den ${a} durch. Wie viele sind noch da?`,`Barre ${b} objets sur les ${a}. Combien en reste-t-il ?`,`Sträich der ${b} vun deenen ${a} duerch. Wéi vill sinn nach do?`)
+  );
+  const question=byOp(
+    tr('Wie viele gehören in eine einzige Gruppe?','Combien y en a-t-il dans un seul groupe ?','Wéi vill sinn an enger eenzeger Grupp?'),
+    tr('Wie viele verteilst du insgesamt?','Combien dois-tu distribuer en tout ?','Wéi vill verdeels du am Ganzen?'),
+    tr('Wie viele waren es am Anfang?','Combien y en avait-il au début ?','Wéi vill waren et am Ufank?'),
+    tr('Wie viele werden weggenommen?','Combien en enlève-t-on ?','Wéi vill huele mir ewech?')
+  );
+  const finalQuestion=op==='div'?tr('Wie viele sind in einer Gruppe?','Combien par groupe ?','Wéi vill sinn an enger Grupp?'):op==='sub'?tr('Wie viele bleiben?','Combien en reste-t-il ?','Wéi vill bleiwen iwwreg?'):tr('Wie viele sind es zusammen?','Combien en tout ?','Wéi vill sinn et am Ganzen?');
+  const personal=l.current.kind==='own',cmp=l.current.comparison;
+  if(l.message==='compare')return tr('Eine andere Rechnung ohne Text. Probier sie aus, dann geht es zurück zu deiner Aufgabe.','Un autre calcul, sans texte. Essaie, puis on revient à ton exercice.','Eng aner Rechnung ouni Text. Probéier se, da komme mer op deng Aufgab zeréck.');
+  if(l.message==='checkAgain')return tr('Versuch es noch einmal oder geh zur Aufgabe zurück.','Essaie encore ou reviens au problème.','Probéier nach eng Kéier oder géi zeréck bei d’Aufgab.');
+  if(l.message==='checked')return equation(cmp)+' = '+result(cmp)+'. '+tr('Das stimmt. Zurück zu deiner Aufgabe. ','C’est juste. Revenons à ton exercice. ','Dat stëmmt. Zeréck bei deng Aufgab. ')+finalQuestion;
+  const lines={
+    intro:plain?tr('Wie würdest du anfangen? Du kannst den Rechenweg mit der Tafel ausprobieren.','Comment commencerais-tu ? Tu peux essayer avec le tableau.','Wéi géifs du ufänken? Du kanns et um Tableau ausprobéieren.'):
+      personal?tr('Das ist deine Aufgabe in meinen Worten. Welche Zahl suchst du?','Voici ton exercice reformulé. Quel nombre cherches-tu ?','Hei ass deng Aufgab a menge Wierder. Wéi eng Zuel sichs du?'):
+      tr('Lies die Aufgabe. Was suchst du? Tippe auf das markierte Wort, wenn es unklar ist.','Lis l’énoncé. Que cherches-tu ? Touche les mots soulignés si tu en as besoin.','Lies d’Aufgab. Wat sichs du? Tipp op dat markéiert Wuert, wann et onkloer ass.'),
+    transfer:tr('Ein neuer Versuch. Probier es erst selbst. Die Tafel ist da, falls du sie brauchst.','Un nouvel essai. Essaie d’abord seul. Le tableau reste disponible.','Eng nei Aufgab. Probéier et fir d’éischt eleng. Den Tableau ass do, wann s du en brauchs.'),
+    wrong:tr(`Wie bist du auf ${l.last} gekommen? Schauen wir uns deinen Weg an.`,`Comment as-tu trouvé ${l.last} ? Regardons ton raisonnement ensemble.`,`Wéi bass du op ${l.last} komm? Kucke mer eis däi Wee un.`),
+    plus:op==='mul'?tr(`Bei ${a} + ${b} zählst du Gruppen und Inhalt zusammen. Was steckt in einer einzigen Gruppe?`,`Avec ${a} + ${b}, tu mélanges groupes et objets. Combien d’objets dans un groupe ?`,`Mat ${a} + ${b} ziels du Gruppen an Inhalt zesummen. Wéi vill ass an enger Grupp?`):
+      tr('Beim Addieren wird es mehr. Passt das zur Frage?','Quand on additionne, la quantité augmente. Est-ce ce qu’on cherche ?','Beim Plus gëtt et méi. Passt dat bei d’Fro?'),
+    plusRight:tr('Du hast die passende Rechnung gefunden. Was ergibt sie?','Tu as trouvé le bon calcul. Quel est le résultat ?','D’Rechnung passt. Wat kënnt eraus?'),
+    word:gloss(t,lang)+' '+question,
+    roleMix:byOp(
+      tr(`${a} zählt die Gruppen. Schau nur auf die erste. `,`${a} indique le nombre de groupes. Regarde le premier. `,`${a} ass d’Zuel vun de Gruppen. Kuck op déi éischt. `),
+      tr(`${b} ist die Zahl der Gruppen. `,`${b} est le nombre de groupes. `,`${b} ass d’Zuel vun de Gruppen. `),
+      tr(`${b} kommen erst später dazu. `,`Les ${b} arrivent ensuite. `,`Déi ${b} kommen eréischt méi spéit dobäi. `),
+      tr(`${a} ist die Menge am Anfang. `,`${a} est la quantité au départ. `,`${a} ass d’Zuel um Ufank. `)
+    )+question,
+    probe:question,recheck:tr('Lies die beiden Zahlen noch einmal. ','Relis les deux nombres. ','Lies déi zwou Zuelen nach eng Kéier. ')+question,
+    identified:tr(`Genau, ${probe(t)}. Zurück zur ganzen Aufgabe. `,`Oui, ${probe(t)}. Revenons à la question. `,`Genee, ${probe(t)}. Zeréck bei d’Fro. `)+finalQuestion,
+    board,one:board,
+    two:byOp(
+      tr(`Zähle in Schritten von ${b}. Für jede Gruppe kommt noch einmal ${b} dazu.`,`Compte de ${b} en ${b}. Ajoute ${b} pour chaque groupe.`,`Ziel ëmmer ${b} dobäi. Fir all Grupp kommen der ${b} dobäi.`),
+      tr(`Denk rückwärts. Welche Zahl ergibt ${a}, wenn du sie ${b}-mal nimmst?`,`Inverse le calcul. Quel nombre multiplié par ${b} donne ${a} ?`,`Dréi d’Rechnung ëm. Wéi eng Zuel mol ${b} gëtt ${a}?`),
+      tr(`Starte bei ${a}. Gehe ${b} Schritte vorwärts. Wo landest du?`,`Pars de ${a} et avance de ${b} pas. Où arrives-tu ?`,`Fänk bei ${a} un a géi ${b} Schrëtt no vir. Wou bass du dann?`),
+      tr(`Starte bei ${a}. Gehe ${b} Schritte zurück. Wo landest du?`,`Pars de ${a} et recule de ${b} pas. Où arrives-tu ?`,`Fänk bei ${a} un a géi ${b} Schrëtt zeréck. Wou bass du dann?`)
+    ),
+    full:tr('Diese Gruppe ist voll. Fülle auch die anderen.','Ce groupe est complet. Remplis les autres.','Dës Grupp ass voll. Fëll och déi aner.'),
+    even:tr('Vergleiche die Gruppen. Gehe einen Schritt zurück, bis alle gleich viel bekommen können.','Compare les groupes. Annule les derniers gestes pour répartir les objets à égalité.','Vergläich d’Gruppen. Géi Schrëtt fir Schrëtt zeréck a verdeel se gläichméisseg.'),
+    ready:tr('Dein Bild passt. ','Ton dessin correspond. ','Däi Bild passt. ')+finalQuestion,
+    won:tr('Das stimmt. ','C’est juste. ','Dat stëmmt. ')+(op==='div'||op==='mul'?
+      tr(`${n} Gruppen mit je ${each} ergeben ${n*each}.`,`${n} groupes de ${each} font ${n*each} en tout.`,`${n} Gruppe mat jee ${each} ginn zesummen ${n*each}.`):
+      tr(`Du bist bei ${answer} angekommen.`,`Tu arrives à ${answer}.`,`Du bass bei ${answer} ukomm.`))+' '+
+      (l.current.kind==='transfer'&&l.current.outcome==='solo'?tr('Die Folgeaufgabe hast du gleich selbst gelöst.','Tu as réussi ce nouvel exercice sans aide.','Déi nei Aufgab hues du direkt eleng geléist.'):tr('Probier eine neue Aufgabe.','Essaie un autre exercice.','Probéier eng nei Aufgab.')),
+    worked:tr('Vergleiche die Rechnung mit dem Bild. ','Compare le calcul au dessin. ','Vergläich d’Rechnung mam Bild. ')+byOp(
+      tr(`Die ${b} zählt ${a}-mal.`,`On compte ${a} fois ${b}.`,`Déi ${b} zielt ${a}-mol.`),
+      tr(`Jede der ${b} Gruppen erhält ${answer}.`,`Chacun des ${b} groupes reçoit ${answer} objets.`,`All Grupp kritt ${answer} Stéck.`),
+      tr(`Aus ${a} werden mit ${b} mehr ${answer}.`,`On ajoute ${b} à ${a} pour arriver à ${answer}.`,`Bei ${a} kommen der ${b} dobäi. Dat gëtt ${answer}.`),
+      tr(`Von ${a} gehen ${b} weg. Es bleiben ${answer}.`,`On enlève ${b} de ${a}. Il reste ${answer}.`,`Vun ${a} ginn der ${b} ewech. Et bleiwen der ${answer}.`)
+    )
+  };
+  return lines[l.message];
+}
+function boardText(l){
+  const t=l.task;
+  if(l.stage==='compare')return equation(l.current.comparison)+' = ?';
+  return story(t).text+(l.done?' '+equation(t)+' = '+result(t)+'. '+(l.current.outcome==='model'?solution(t):''):'');
+}
+
+return {labels,coach,boardText};})();
+modules["src/ui/icons.js"]=(()=>{
+const paths = {
+  graduate:'M2 9l10-5 10 5-10 5L2 9zm4 3v5q6 5 12 0v-5m4-3v7',
+  math:'M3 6h7M6.5 2.5v7M15 6h6M4 15l5 5m0-5-5 5m11-4h6m-6 4h6',
+  book:'M12 6Q8 3 2 4v15q7-1 10 2 3-3 10-2V4q-6-1-10 2v15',
+  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20m-10 10c6-6 6-14 0-20-6 6-6 14 0 20Z',
+  down:'m6 9 6 6 6-6',
+  focus:'M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z',
+  fullscreen:'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6',
+  shrink:'M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6',
+  sliders:'M3 6h3m4 0h11m-18 6h11m4 0h3M3 18h5m4 0h9M10 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm8 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm-6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  mic:'M9 5a3 3 0 1 1 6 0v7a3 3 0 1 1-6 0V5ZM5 11v1a7 7 0 1 0 14 0v-1m-7 8v3',
+  volume:'M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14',
+  bulb:'M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9H9Zm0 3h6m-4 2h2',
+  check:'m4 12 5 5L20 6',
+  refresh:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+  pause:'M8 5v14m8-14v14',
+  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.4',
+  close:'m6 6 12 12M6 18 18 6',
+  stop:'M5 5h14v14H5Z',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+  moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+  layers:'m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 18l10 5 10-5',
+  atom:'M18 18C7 29-5 19 12 8s13 6 3 9S-1 1 8 4s18 16 10 16S2 11 4 6q3-5 9 4m-1 2h.01',
+  planet:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM4 11c-8 8 2 8 11 3s8-9 4-8',
+  spark:'M11 3Q10 11 2 12q8 1 9 9 1-8 9-9-8-1-9-9ZM19 2v5m-2.5-2.5h5',
+  pen:'M4 16 17 3q2-2 4 0t0 4L8 20l-5 1 1-5Zm11-11 4 4',
+  adjust:'M6 4h12M6 12h12M6 20h12M2 4h.1M2 12h.1M2 20h.1'
+};
+function icon(name,extra='') {
+  return `<svg class="icon ${extra}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${name==='atom'?'<g transform="rotate(-38 12 12)"><ellipse cx="12" cy="12" rx="11" ry="5"/><ellipse cx="12" cy="12" ry="11" rx="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></g>':`<path d="${paths[name]}"/>`}</svg>`;
+}
+function illustration(kind) {
+  if(kind==='stars')return `<svg class="planet" viewBox="0 0 78 68" aria-hidden="true">
+  <g transform="rotate(-25 39 34)">
+    <circle cx="38" cy="34" r="24" fill="#7955e4"/>
+    <path d="M16 25Q37 18 57 23M21 17Q37 13 51 16" stroke="#ad95fd" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <path d="M18 46Q39 50 58 45L53 52Q41 59 24 54Z" fill="#5a37bf"/>
+    <path d="M15 28C-24 44 99 44 61 28" fill="none" stroke="#ed9e31" stroke-width="6" stroke-linecap="round"/>
+    <path d="M15 27C-24 42 99 42 61 27" fill="none" stroke="#ffdc72" stroke-width="4" stroke-linecap="round"/>
+  </g><path fill="#ffbc36" d="M11 3Q12 11 20 12Q12 13 11 21Q10 13 2 12Q10 11 11 3ZM66 44Q67 50 74 51Q67 52 66 59Q65 52 58 51Q65 50 66 44Z"/><circle fill="#9c7af7" cx="70" cy="6" r="2.4"/></svg>`;
+  return icon(({fractions:'layers',algebra:'atom',orchard:'sun'})[kind]||'book','title-icon');
+}
+const star = `<svg viewBox="0 0 42 42" aria-hidden="true">
+<path fill="#ec992b" d="M17 6Q21-2 25 6L29 13L37 15Q44 16 38 23L32 29L33 36Q34 43 26 39L21 36L14 40Q7 42 9 35L10 28L4 22Q-1 16 6 15L14 13Z"/>
+<path fill="#ffca41" d="M17 5Q21-3 25 5L29 12L37 13Q44 14 38 21L31 27L32 34Q33 40 26 36L21 33L14 37Q8 39 10 32L11 26L4 20Q-1 14 6 13L14 12Z"/>
+<path d="m7 16 9-1 4-9" stroke="#ffe890" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const apple = `<svg viewBox="0 0 44 46" aria-hidden="true"><path d="M22 17Q23 6 18 4" stroke="#734329" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M23 11Q21 1 36 2Q35 11 23 11Z" fill="#4a984c"/><path d="M22 15C-1 1-1 34 13 42Q17 44 22 42C40 52 52 2 22 15" fill="#ec5740"/><path d="M10 27Q10 20 14 20" fill="none" stroke="#ffb5a2" stroke-width="4" stroke-linecap="round"/></svg>`;
+
+return {icon,illustration,star,apple};})();
+modules["src/workshop/board.js"]=(()=>{
+const { icon, star, apple }=modules["src/ui/icons.js"];
+const { items, story, shape, equation, result }=modules["src/workshop/tasks.js"];
+const { solution }=modules["src/workshop/lesson.js"];
+const { labels }=modules["src/workshop/prompts.js"];
+const { say }=modules["src/language/index.js"];
+const button=(action,text,cls='',attributes='')=>`<button type="button" class="${cls}" data-w="${action}" ${attributes}>${text}</button>`;
+const icons={
+  bars:'M4 20v-6m7 6V4m7 16V9',down:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  undo:'M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6',go:'M4 12h16M14 6l6 6-6 6',
+  plus:'M12 4v16M4 12h16',pencil:'M4 16l12-12 4 4L8 20H4zM14 6l4 4',
+  link:'M8 9l-3 3a5 5 0 0 0 7 7l3-3M16 15l3-3a5 5 0 0 0-7-7L9 8M9 15l6-6'
+};
+const sym=name=>Object.hasOwn(icons,name)?`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`:icon(name);
+const token=(i)=>`<i class="token ball${i}">${i===1?apple:i===2?star:''}</i>`;
+const copies=(i,c)=>Array.from({length:c},()=>token(i)).join('');
+const tray=`<svg viewBox="0 0 160 112" aria-hidden="true" class="tray">
+  <ellipse cx="80" cy="97" rx="70" ry="10" fill="#53437c" opacity=".14"/>
+  <path d="M7 25L22 7Q23 5 28 5H132Q138 5 139 8L153 25L146 87Q146 95 137 95H23Q14 95 14 87Z" fill="#a45831"/>
+  <path d="M7 25L22 7Q24 5 28 5H132Q138 5 139 8L153 25L146 83Q146 90 137 90H23Q14 90 14 83Z" fill="#f3a955"/>
+  <path d="M15 27L27 12H133L145 27L138 79Q138 82 133 82H26Q22 82 22 78Z" fill="#ac5c36"/>
+  <path d="M15 27L27 12H133L145 27Z" fill="#854235"/>
+  <path d="M26 80L31 28H129L135 80Z" fill="#e69a54"/>
+  <path d="M35 42H126M33 59H130" fill="none" stroke="#ae6639" stroke-width="1.5"/>
+  <path d="M7 25L22 7Q24 5 28 5H132Q138 5 139 8L153 25H145L133 12H27L15 25Z" fill="#ffe2a1"/>
+  <path d="M14 78Q17 74 24 74H136Q143 74 146 78L145 92Q145 98 137 98H23Q15 98 15 92Z" fill="#da8341"/>
+  <path d="M14 78Q17 74 24 74H136Q143 74 146 78L146 82H14Z" fill="#ffd181"/>
+  <path d="M30 91h28m54-4h18" stroke="#bd633d" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#703732"><circle cx="23" cy="88" r="2"/><circle cx="137" cy="88" r="2"/></g>
+</svg>`;
+function diagram(l){
+  const t=l.task,{n,each,total,groups}=shape(t),{item,op,a,b}=t;
+  const lang=l.explain,unit=items[item][lang][1],tr=(de,fr,lb)=>say(de,fr,lb)[lang];
+  const count=l.moves.length, pending=op==='div'?total-count:b-count, plus=op==='add', c=l.current;
+  const title=l.done?'':groups?
+    op==='div'?tr(`Noch zu verteilen · ${pending}`,`À répartir · ${pending}`,`Nach ze verdeelen · ${pending}`):
+      tr('Tippe auf die Gruppen, um sie zu füllen','Touche les groupes pour les remplir','Tipp op d’Gruppe fir se ze fëllen'):
+    tr(`Noch ${pending}`,`Encore ${pending}`,`Nach ${pending}`);
+  const control=count&&!l.done?button('undo',sym('undo'),'mini',`title="${labels.undo[lang]}" aria-label="${labels.undo[lang]}"`)+button('clearBoard',icon('refresh'),'mini',`title="${labels.reset[lang]}" aria-label="${labels.reset[lang]}"`):'';
+  const actions=l.done?'':`<div class="w-custom"><span aria-live="polite">${title}</span>${!groups?button('move-0',labels[plus?'place':'remove'][lang],'place'):''}${control}</div>`;
+  if(groups){
+    const tiles=l.piles.map((v,i)=>{
+      const marks=c.math>=2&&!l.done&&op==='mul'?Array(each-v).fill('<i class="ghost"></i>').join(''):'';
+      const content=`<span class="traywrap">${item===0?tray:''}<span class="placeballs pack${op==='div'?Math.max(4,v):each}">${copies(item,v)}${marks}</span>${!l.done&&!v&&!marks?'<b>+</b>':''}</span><small>${v||'–'}</small>`;
+      return button('move-'+i,content,'traybutton type'+item+(v===each&&op==='mul'?' filled':''),`aria-label="${unit} ${i+1} · ${v}" ${l.done?'disabled':''}`);
+    }).join('');
+    return `<div class="w-diagram"><div class="w-trays group${n} ${l.stage==='probe'&&op==='mul'?'w-isolate':''}">${tiles}</div>${actions}</div>`;
+  }
+  const lines=Array.from({length:plus?a+l.piles[0]:a},(_,i)=>{
+    const state=plus?(i>=a?'newball':''):(i>=a-l.piles[0]?'crossed':'');
+    return `<span class="${state}">${token(item)}</span>`;
+  }).join('');
+  return `<div class="w-diagram"><div class="w-lines ${a+b>48?'dense':''}" role="img" aria-label="${a} ${plus?'+':'−'} ${l.piles[0]}">${lines}</div>${actions}</div>`;
+}
+function boardHTML(l){
+  const t=l.task,c=l.current,lang=l.explain, {a,b,op,plain}=t, s=story(t), {parts,key}=s;
+  const lab=k=>labels[k][lang],tr=(de,fr,lb)=>say(de,fr,lb)[lang], isProbe=l.stage==='probe',word=!plain;
+  const label=lab(c.kind==='transfer'?'transfer':c.kind==='practice'?'practice':'start');
+  const top=`<div class="w-head"><div class="w-heading"><small>Cycle 3.1 · Mathe</small><h1 id="w-title">${label}</h1></div>
+    <div>${button('languages',icon('globe')+t.lang.toUpperCase()+icon('down','chevron'),'langs','aria-label="Sprachen"')+button('editor',sym('pencil')+'<span>Eigene Aufgabe</span>','w-own','aria-label="Eigene Aufgabe" lang="de"')}</div></div>`;
+  const material=plain?`<div class="formula">${equation(t)} = <b>${l.done?result(t):'?'}</b></div>`:
+    `<p id="w-text" lang="${t.lang}">${parts[0]}${l.done?key:button('word',key,'w-key'+(c.word?' marked':''))}${parts[2]}</p>`;
+  const tip=c.math===2&&!l.done?`<div class="w-pattern">${op==='mul'?Array(a).fill(b).join(' + '):op==='div'?`${b} × ? = ${a}`:equation(t)+' = ?'}</div>`:'';
+  const show=l.visible||l.done;
+  let board=show?diagram(l):button('board',icon('layers')+lab('draw'),'outlined');
+  if(l.done){
+    const details=c.outcome==='model'?solution(t):'';
+    const resultLine=!plain?equation(t)+' = '+result(t):'';
+    board+=`<div class="w-result">${resultLine?icon('check')+resultLine:''}${details&&details!==resultLine?`<small>${details}</small>`:''}</div>`;
+  }
+  let choices='';
+  if(l.stage==='reflect'||isProbe){
+    const choice=(value)=>button('choice-'+value,String(value),'roundchoice');
+    const plus=op!=='add'&&l.last===a+b;
+
+    choices=`<div class="w-reason">${isProbe?
+      [...new Set([a,b])].map(choice).join('')+button('resume',lab('back'),'quiet'):
+      (plus?button('plus',`${a} + ${b}`,'roundchoice'):'')+(word?button('word',`« ${key} » ?`,'roundchoice')+button('probe',lab('role'),'quiet'):button('board',lab('draw'),'roundchoice'))}</div>`;
+  }
+  const side=!l.done&&word&&!c.comparison?.solved&&(l.stage==='reflect'||isProbe||c.attempts>0||c.word||c.math);
+  if(side&&l.stage!=='compare'){
+    const test=button('side',lab('side'),'quiet');
+    choices=choices?choices.slice(0,-6)+test+'</div>':'<div class="w-reason">'+test+'</div>';
+  }
+  const submit=`<form id="w-answer" autocomplete="off">
+    <div class="answer-row"><label class="field"><span>${icon('pen')}</span><input id="w-input" type="text" aria-label="${lab('answer')}" placeholder="${lab(isProbe?'checkStep':'answer')}" lang="${lang}" maxlength="130" enterkeyhint="done" spellcheck="false" autocomplete="off" autocorrect="off"></label>
+    ${button('answerMic',icon('mic'),'mic','aria-label="Lokal diktieren" aria-pressed="false"')}
+    <button class="primary" id="w-check">${icon('check')}${lab('tryIt')}</button></div>
+    </form>`;
+  if(l.stage==='compare'){
+    return top+'<div class="w-sheet"><b>'+lab('compare')+'</b><div class="formula">'+equation(c.comparison)+' = <b>?</b></div></div>'+submit+'<div class="w-tools">'+button('resume',sym('undo')+lab('back'))+button('read',sym('volume')+lab('read'))+'</div>';
+  }
+  const controls=l.done?`<div class="w-next">${button('transfer',lab('transferBtn')+sym('go'),'primary')+(plain?'':button('compare',lab('compare'),'outlined'))}</div>`:submit;
+  const foot=`<div class="w-tools">
+    ${l.done?button('report',sym('bars')+lab('report')):button('hint',icon('bulb')+lab(c.math>1?'show':c.math?'alternate':'help'))}
+    ${button('read',icon('volume')+lab('read'),'','aria-pressed="false"')}
+    ${!l.done&&word?button('word',icon('book')+lab('word')):''}</div>`;
+  return top+`<div class="w-sheet">${material}${tip}${board}</div>`+choices+controls+foot;
+}
+
+return {button,icons,sym,boardHTML};})();
+modules["src/workshop/bridge.js"]=(()=>{
+// Parents can read the suggested exercise in their preferred language alongside
+// the language of instruction. All number bindings come from the same task.
+const { story }=modules["src/workshop/tasks.js"];
+const contexts={
+  pt:[['caixas','caixa','berlindes'],['cestos','cesto','maçãs'],['sacos','saco','estrelas'],['pratos','prato','bolachas'],['grupos','grupo','fichas']],
+  en:[['boxes','box','marbles'],['baskets','basket','apples'],['bags','bag','stars'],['plates','plate','biscuits'],['groups','group','counters']]
+};
+function familyTask(t,lang){
+  if(!t||lang===t.lang)return '';
+  if(!Object.hasOwn(contexts,lang))return story(t,lang).text;
+  const [groups,group,items]=contexts[lang][t.item];
+  const {a,b,op}=t;
+  if(lang==='pt'){
+    const how=t.item===0?'Quantos':'Quantas';
+    return {
+      mul:`Há ${a} ${groups}. Cada ${group} tem ${b} ${items}. ${how} ${items} há ao todo?`,
+      div:`Distribui ${a} ${items} por ${b} ${groups} em partes iguais. ${how} ficam em cada ${group}?`,
+      add:`Há ${a} ${items}. Juntamos mais ${b}. ${how} há agora?`,
+      sub:`Há ${a} ${items}. Tiramos ${b}. ${how} ficam?`
+    }[op];
+  }
+  return {
+    mul:`There are ${a} ${groups}. Each ${group} holds ${b} ${items}. How many ${items} are there altogether?`,
+    div:`Share ${a} ${items} equally among ${b} ${groups}. How many are ${t.item===3?'on':'in'} each ${group}?`,
+    add:`There are ${a} ${items}. We add ${b} more. How many are there now?`,
+    sub:`There are ${a} ${items}. We take away ${b}. How many are left?`
+  }[op];
+}
+
+return {familyTask};})();
+modules["src/workshop/report.js"]=(()=>{
+const { familyTask }=modules["src/workshop/bridge.js"];
+// One projection for screen, PDF and CSV. These functions only accept facts
+// produced by Lesson. They never receive or translate a transcript.
+const { equation, result, nextTask, story, taskCode, signs }=modules["src/workshop/tasks.js"];
+const { button, sym }=modules["src/workshop/board.js"];
+const reportLangs={de:'Deutsch',fr:'Français',lb:'Lëtzebuergesch',pt:'Português',en:'English'};
+function report(rows,lang='de',teacher=false){
+  if(!Object.hasOwn(reportLangs,lang))throw new RangeError();
+  const t=(de,fr,lb,pt,en)=>({de,fr,lb,pt,en})[lang];
+  const title=teacher?t('Für die Lehrkraft','Pour l’équipe enseignante','Fir d’Léierpersonal','Para docentes','For teachers'):
+    t('Für die Familie','Pour la famille','Fir d’Famill','Para a família','For families');
+  const mixed=rows.some(o=>o.kind==='world');
+  const scope=(mixed?'':t('Mathematik','Mathématiques','Mathematik','Matemática','Mathematics')+' · ')+t('Nur diese Sitzung','Cette séance uniquement','Nëmmen dës Sëtzung','Apenas esta sessão','This session only');
+  const group=mixed?'léieren.':'Cycle 3.1';
+  const warning=t('Demo mit Testdaten. Die Beobachtungen gelten nur für diese Aufgaben. Keine Benotung.','Démonstration avec des données fictives. Ces observations concernent uniquement ces exercices. Aucune note.','Demo mat Testdaten. Dës Observatioune gëlle just fir dës Aufgaben. Keng Bewäertung.','Demonstração com dados fictícios. As observações referem-se apenas a estes exercícios. Sem classificação.','Demo with synthetic data. Observations apply only to these tasks. No grades.');
+  const blank=t('Noch keine Lernschritte. Bearbeite eine Aufgabe oder nutze eine Hilfe.','Rien à afficher. Essaie un exercice ou demande un indice.','Nach keng Schrëtt. Probéier eng Aufgab oder fro no engem Tipp.','Ainda não há registos. Tenta resolver um exercício ou pede uma pista.','No activity yet. Try a task or request a hint.');
+  const outcomes={
+    solo:t('Direkt gelöst','Dès le 1er essai','Direkt geléist','À primeira','First try'),
+    retry:t('Selbst korrigiert','Autocorrection','Selwer verbessert','Autocorreção','Self-corrected'),
+    assisted:t('Mit Hilfe gelöst','Avec aide','Mat Hëllef geléist','Com apoio','With support'),
+    model:t('Lösungsweg gesehen','Solution affichée','Léisung gekuckt','Solução vista','Solution shown'),
+    open:t('Noch offen','En cours','Nach op','Por concluir','Open')
+  };
+  const names={
+    start:t('Einstieg','Départ','Ufank','Início','First task'),
+    own:t('Eigene Aufgabe','Exercice proposé','Eegen Aufgab','Exercício próprio','Own task'),
+    transfer:t('Folgeaufgabe','Exercice de transfert','Nei Aufgab','Novo exercício','Follow-up'),
+    practice:t('Übung','Entraînement','Übung','Prática','Practice'),code:t('Aufgabe per Code','Exercice avec code','Aufgab mam Code','Exercício por código','Code task')
+  };
+  const count=fn=>rows.filter(fn).length;
+  const stats=Object.keys(outcomes).map(id=>({id,label:outcomes[id],n:count(r=>r.outcome===id)}));
+  const attempts=t('Versuche','Essais','Versich','Tentativas','Attempts'),first=t('Erste Antwort','Première réponse','Éischt Äntwert','Primeira resposta','First answer');
+  const text=t('Sachaufgabe','Problème écrit','Textaufgab','Problema com texto','Word problem');
+  const numeric=t('Ohne Text','Calcul seul','Ouni Text','Só cálculo','Numbers only');
+  const word=t('Worthilfe','Aide lexicale','Wuerthëllef','Apoio linguístico','Word help');
+  const math=t('Rechenhinweise','Indices de calcul','Rechentippen','Pistas de cálculo','Calculation hints');
+  const board=t('Tafel geöffnet','Tableau affiché','Tableau op','Quadro aberto','Board shown');
+  const moves=t('Handgriffe','Manipulations','Aktiounen','Ações no quadro','Board moves');
+  const columns=[t('Aufgabe','Exercice','Aufgab','Exercício','Task'),t('Verlauf','Déroulement','Verlaf','Percurso','Activity'),t('Ergebnis','Résultat','Resultat','Resultado','Outcome')];
+  const details=rows.map((r,i)=>{
+    const supports=[];
+    const legacy=r.kind==='world', reading=legacy&&r.subject!=='math';
+    if(r.word)supports.push(`${word} « ${r.wordKey} » (${r.wordLang.toUpperCase()})`);
+    if(r.translated)supports.push(t('Textsprache gewechselt','Langue du texte modifiée','Textsprooch gewiesselt','Idioma do texto alterado','Text language changed'));
+    if(r.plus)supports.push(t('Plusweg gewählt','Addition proposée','Plus gewielt','Adição proposta','Addition proposed'));
+    if(r.probes){
+      const what={
+        mul:t('Menge pro Gruppe','Quantité par groupe','Zuel pro Grupp','Quantidade por grupo','Amount per group'),
+        div:t('Gesamtmenge','Quantité totale','Gesamtzuel','Quantidade total','Total amount'),
+        add:t('Anfangsmenge','Quantité initiale','Ufankszuel','Quantidade inicial','Starting amount'),
+        sub:t('Weggenommene Menge','Quantité enlevée','Ewechgeholl Quantitéit','Quantidade retirada','Amount removed')
+      }[r.op];
+      const identified=r.identified?
+        t('richtig benannt','bien identifiée','richteg genannt','identificada corretamente','identified correctly')+' ('+(['div','add'].includes(r.op)?r.a:r.b)+')':
+        t('noch offen','à reprendre','nach op','por rever','still open');
+      supports.push(what+' '+identified+(teacher?' · '+attempts+' '+r.probes:''));
+    }
+    const p=r.comparison;
+    if(p){
+      const progress=p.solved?t('gelöst','résolu','geléist','resolvido','solved'):p.attempts?t('versucht','essayé','probéiert','tentado','attempted'):t('geöffnet','ouvert','opgemaach','aberto','opened');
+      supports.push(numeric+' '+equation(p)+(p.solved?' = '+result(p):'')+' '+progress+(teacher?' ('+attempts+' '+p.attempts+')':''));
+    }
+    if(r.math)supports.push((legacy?t('Hinweise','Indices','Tippen','Pistas','Hints'):math)+' × '+(legacy?r.math:Math.min(2,r.math)));
+    if(r.moves)supports.push(moves+' × '+r.moves);
+    else if(r.board)supports.push(board);
+    const notes=[...supports];
+    if(teacher&&r.first!==null)notes.unshift(first+' '+r.first);
+    if(teacher||r.attempts>1)notes.push(t('Antworten zur Hauptfrage','Réponses au problème','Äntwerten op d’Haaptfro','Respostas ao problema','Main answers')+' '+r.attempts);
+    const success=['solo','retry','assisted'].includes(r.outcome);
+    const subject=reading?t('Lesen','Lecture','Liesen','Leitura','Reading')+' '+r.subject.toUpperCase():t('Mathe','Maths','Mathe','Matemática','Maths');
+    const meta=legacy?`${r.level} · ${subject} · ${r.lang.toUpperCase()} / ${r.explain.toUpperCase()}`:`${mixed?'Cycle 3.1 · ':''}${names[r.kind]} · ${r.plain?numeric:text} · ${r.lang.toUpperCase()} / ${r.explain.toUpperCase()}`;
+    const task=legacy?(reading?('#'+r.number+(success?' · '+r.answer:'')):r.expression+(success?' '+r.answer:' ?')):equation(r)+(success?' = '+result(r):'');
+    const status=outcomes[r.outcome];
+    if(!notes.length)notes.push(success?t('Ohne Zusatzhilfe','Sans aide demandée','Ouni zousätzlech Hëllef','Sem ajuda adicional','No extra help'):t('Begonnen','Commencé','Ugefaangen','Iniciado','Started'));
+    return {i:i+1,meta,task,notes:notes.join(' · '),support:supports.join(' · '),status,id:r.outcome};
+  });
+  const solved=r=>['solo','retry','assisted'].includes(r.outcome);
+  const transfers=rows.filter(r=>r.kind==='transfer');
+  const successful=transfers.filter(r=>['solo','retry'].includes(r.outcome)).length;
+  const wordRow=rows.findLast(r=>r.word);
+  const last=rows.at(-1),d=details.at(-1);
+  let summary='';
+  if(last){
+    if(wordRow){
+      const k='« '+wordRow.wordKey+' »',l={
+        lb:t('Luxemburgisch','luxembourgeois','Lëtzebuergesch','luxemburguês','Luxembourgish'),
+        de:t('Deutsch','allemand','Däitsch','alemão','German'),
+        fr:t('Französisch','français','Franséisch','francês','French')
+      }[wordRow.wordLang];
+      const meaning={
+        mul:t('in jeder einzelnen Gruppe','dans chaque groupe','an all eenzeler Grupp','em cada grupo','in each group'),
+        div:t('alle erhalten gleich viel','la même quantité pour tous','jidderee kritt d’selwecht vill','todos recebem a mesma quantidade','equal amounts for everyone'),
+        add:t('es kommt etwas dazu','on en met en plus','et kënnt eppes dobäi','junta-se mais uma quantidade','more are added'),
+        sub:t('was nach dem Wegnehmen bleibt','ce qui reste après le retrait','wat iwwreg bleift','o que sobra depois de retirar','what is left after taking some away')
+      }[wordRow.op];
+      summary=t(`Zu ${k} wurde eine Erklärung auf ${l} aufgerufen.`,`Une explication de ${k} a été consultée en ${l}.`,`Fir ${k} gouf eng Erklärung op ${l} gekuckt.`,`Foi consultada uma explicação de ${k} em ${l}.`,`An explanation of ${k} was opened in ${l}.`);
+      summary+=' '+t('Hier bedeutet das','Ici, cela signifie','Hei heescht dat','Aqui significa','Here it means')+' « '+meaning+' ».';
+    }else if(last.kind==='world'){
+      summary=d.meta+' · '+d.status+'.';
+    }else{
+      summary=t(`Zuletzt wurde ${d.task} bearbeitet.`,`Dernier calcul travaillé, ${d.task}.`,`Als Lescht gouf ${d.task} geüübt.`,`O último cálculo trabalhado foi ${d.task}.`,`The last task was ${d.task}.`);
+    }
+    const checked=rows.findLast(o=>o.comparison?.solved);
+    if(checked){
+      const eq=equation(checked.comparison);
+      summary+=' '+t(`Die Vergleichsrechnung ${eq} wurde ohne Aufgabentext gelöst.`,`Le calcul ${eq} a été réussi sans énoncé.`,`D’Rechnung ${eq} gouf ouni Text geléist.`,`O cálculo ${eq} foi resolvido sem enunciado.`,`The comparison calculation ${eq} was solved without a story.`);
+    }
+    if(transfers.length){
+      const share=`${successful} / ${transfers.length}`;
+      summary+=' '+t(`Folgeaufgaben ohne zusätzliche Hilfe gelöst · ${share}.`,`Exercices de transfert résolus sans aide supplémentaire · ${share}.`,`Nei Aufgaben ouni zousätzlech Hëllef geléist · ${share}.`,`Novos exercícios resolvidos sem apoio adicional · ${share}.`,`Follow-ups solved without additional help · ${share}.`);
+    }else if(!mixed)summary+=' '+t('Bisher wurde keine Folgeaufgabe bearbeitet.','Aucun exercice de transfert essayé pour le moment.','Bis elo gouf nach keng nei Aufgab probéiert.','Ainda não foi tentado um exercício de seguimento.','No follow-up task attempted yet.');
+  }
+  const summaryTitle=teacher?t('Beobachtungen','Observations','Observatiounen','Observações','Observations'):t('So lief diese Sitzung','La séance en bref','Esou ass et gaangen','A sessão de hoje','Today’s session');
+  const next=teacher?t('Vorschlag für die nächste Stunde','Piste pour le prochain cours','Virschlag fir déi nächst Stonn','Sugestão para a próxima aula','Idea for the next lesson'):t('Idee für zu Hause','Idée pour la maison','Iddi fir doheem','Ideia para casa','Try this at home');
+  const proposal=last?.kind==='world'&&last.subject==='math'?
+    t('Lass dir jeden Schritt der letzten Rechnung zeigen. Verändert eine andere Zahl den Rechenweg?', 'Demander une explication de chaque étape du dernier calcul. Que se passe-t-il si on change un nombre ?', 'Looss dir all Schrëtt vun der leschter Rechnung weisen. Wat ännert sech mat enger anerer Zuel?', 'Peça uma explicação de cada passo do último cálculo. O que muda se substituir um número?', 'Ask to see each step of the last calculation. What changes if you replace one number?'):
+    last?.kind==='world'&&last.subject!=='math'?
+    t('Lest das Wort gemeinsam und sucht ein zweites mit einem ähnlichen Klang. Welche Buchstaben haben beide Wörter gemeinsam?', 'Lisez le mot ensemble et cherchez un autre mot qui lui ressemble à l’oreille. Quelles lettres ont-ils en commun ?', 'Liest d’Wuert zesummen a sicht en anert, dat änlech kléngt. Wéi eng Buschtawen hunn déi zwee Wierder gemeinsam?', 'Leiam a palavra em conjunto e procurem outra com um som parecido. Que letras têm em comum?', 'Read the word together and find one that sounds similar. Which letters do they share?'):
+    teacher?(wordRow||(!last?.plain&&last?.outcome==='open')?
+    t('Lass die Aufgabe in eigenen Worten erzählen. Gib danach die Rechnung ohne Text. Vergleiche beide Wege, bevor du Schlüsse ziehst.','Faire reformuler le problème puis proposer le calcul seul. Comparer les deux démarches avant de conclure.','Looss d’Aufgab mat eegene Wierder erzielen. Vergläich de Wee mat an ouni Text.','Pede uma reformulação do enunciado e depois propõe o cálculo sem texto. Compara os dois percursos antes de tirar conclusões.','Ask for a retelling, then try the calculation without text. Compare the approaches before drawing conclusions.'):
+    t('Erst skizzieren lassen, dann die passende Rechnung notieren. Frage nach der Bedeutung jeder Zahl.','Proposer un dessin puis faire écrire le calcul. Demander ce que représente chaque nombre.','Looss fir d’éischt e Bild molen, dann d’Rechnung opschreiwen. Wat bedeit all Zuel?','Pede um desenho e depois o cálculo correspondente. Pergunta o que representa cada número.','Ask for a sketch, then the matching calculation. Discuss what each number represents.')):
+    t('Lies die neue Aufgabe gemeinsam mit deinem Kind. Legt die Mengen mit Knöpfen nach. Frag zuerst „Was suchen wir?“ und lass dir den Weg zeigen.','Lisez le nouvel énoncé ensemble. Utilisez des boutons pour le représenter. Demandez « Que cherche-t-on ? » et laissez votre enfant montrer son idée.','Liest déi nei Aufgab zesummen. Leet se mat Knäpp no. Fro „Wat siche mir?“ a looss dir de Wee weisen.','Leiam o novo enunciado em conjunto. Usem botões para representar a situação. Pergunte « O que procuramos? » e deixe a criança mostrar como pensa.','Read the new task together. Use buttons to model it. Ask “What are we looking for?” and let your child show the steps.');
+  const generated=last&&last.kind!=='world'&&nextTask(last,last.outcome==='model'||last.math>=2||last.attempts>=3,false,rows.length-1+(last.comparison?2:0));
+  const practice=generated?story(generated).text:'',code=generated?taskCode(generated):'';
+  const second=familyTask(generated,lang);
+  const legend=t('Aufgabe / Erklärung · Die Tafel zählt als Hilfe, sobald sie angefordert oder benutzt wird.','Énoncé / explication · Demander ou utiliser le tableau compte comme aide.','Aufgab / Erklärung · Den Tableau zielt als Hëllef, wann e gefrot oder benotzt gëtt.','Enunciado / explicação · Pedir ou usar o quadro conta como apoio.','Task / explanation · Requesting or using the board counts as support.');
+  const tableTitle=t('Lernweg','Parcours','Léierwee','Percurso','Learning path');
+  const pdf=t('PDF speichern','Enregistrer le PDF','PDF späicheren','Guardar PDF','Save PDF');
+  const challenge=t('Übungscode','Code d’exercice','Übungscode','Código do exercício','Practice code');
+  const perOp=['add','sub','mul','div'].filter(op=>rows.some(r=>r.op===op)).map(op=>{
+    const f=r=>r.op===op;
+    return signs[op]+'   '+count(r=>f(r)&&solved(r))+'/'+count(f);
+  }).join('     ');
+  const metric=teacher&&perOp?t('Nachhilfe · gelöst, auch mit Hilfe','Soutien · résolus, aide incluse','Nohëllef · geléist, och mat Hëllef','Apoio · resolvidos com ou sem ajuda','Tutoring · solved, including with help')+'    '+perOp:'';
+  return {title,group,scope,second,warning,legend,blank,columns,details,stats,summaryTitle,summary,tableTitle,next,proposal,practice,code,challenge,pdf,metric,lang,taskLang:generated?.lang,teacher};
+}
+function csv(r){
+  const cell=v=>'"'+String(v).replaceAll('"','""')+'"';
+  const rows=[['#',r.title,...r.columns],...r.details.map(d=>[d.i,d.meta,d.task,d.notes,d.status])];
+  return '\uFEFF'+rows.map(row=>row.map(cell).join(';')).join('\r\n')+'\r\n';
+}
+function reportHTML(r){
+  const {lang,teacher}=r;
+  const select=Object.entries(reportLangs).map(([v,s])=>`<option value="${v}" ${lang===v?'selected':''}>${s}</option>`).join('');
+  const head=`<div class="r-switch"><div>${button('family','Eltern','','aria-pressed="'+!teacher+'"')+button('teacher','Lehrkraft','','aria-pressed="'+teacher+'"')}</div>
+    <label>${sym('globe')}<select id="r-lang" aria-label="Berichtssprache">${select}</select></label></div>`;
+  if(!r.details.length)return head+`<div class="r-empty" lang="${lang}">${sym('bars')}<h3>${r.blank}</h3><p>${r.warning}</p></div>`;
+  return head+`<article lang="${lang}" class="report">
+   <div class="r-top"><b>${r.title}</b><span>${r.group} · ${r.scope}</span></div>
+   <div class="r-numbers">${r.stats.map(s=>`<div class="${s.id}"><strong>${s.n}</strong><span>${s.label}</span></div>`).join('')}</div>
+   <div class="r-insight"><h3>${r.summaryTitle}</h3><p>${r.summary}</p>${teacher?`<b>${r.metric}</b>`:''}</div>
+   <div class="r-table"><h3>${r.tableTitle}</h3>${r.details.map(d=>`<div class="r-row"><span class="r-id">${d.i}</span><div><small>${d.meta}</small><b>${d.task}</b><span>${d.notes}</span></div><b class="${d.id}">${d.status}</b></div>`).join('')}</div>
+   <small>${r.legend}</small>
+   <section class="r-tomorrow"><h3>${r.next}</h3><p>${r.proposal}</p>${r.practice?`<p class="pair" lang="${r.taskLang}"><span>${r.taskLang.toUpperCase()}</span><b>${r.practice}</b></p>`:''}
+    ${r.second?`<p class="pair"><span>${lang.toUpperCase()}</span>${r.second}</p>`:''}
+    ${r.code?button('useCode',sym('link')+r.challenge+' · '+r.code+sym('go'),'outlined'):''}</section>
+   <p class="r-warning">${r.warning}</p>
+   <div class="w-next">${button('pdf',sym('down')+r.pdf,'primary')+button('csv',sym('down')+'CSV','outlined')}</div></article>`;
+}
+
+return {reportLangs,report,csv,reportHTML};})();
+modules["src/workshop/pdf.js"]=(()=>{
+// Small local A4 writer. All variable strings are encoded as WinAnsi hex,
+// never embedded as PDF commands. Font widths are in 1/1000 em.
+const widths=[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]];
+const mapped={'‑':45,'Œ':140,'œ':156,'–':150,'—':151,'−':45,'’':146,'‘':145,'“':147,'”':148,'„':132,'…':133,'→':62};
+const data=s=>Array.from(String(s),c=>mapped[c]??(c.charCodeAt(0)<256?c.charCodeAt(0):63));
+const hex=s=>data(s).map(b=>b.toString(16).padStart(2,'0')).join('');
+const width=(s,size,bold)=>data(s).reduce((n,c)=>n+(widths[+!!bold][c]||600),0)*size/1000;
+function wrap(s,size,max,bold=false){
+  const lines=[];
+  let line='';
+  for(const word of String(s).replace(/(\d+) ([×+÷−]) (\d+)/gu,'$1\u00a0$2\u00a0$3').replace(/ ([?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').split(/ +/)){
+    const test=(line?line+' ':'')+word;
+    if(line&&width(test,size,bold)>max){lines.push(line);line=word;}else line=test;
+  }
+  if(line)lines.push(line);
+  return lines;
+}
+const ink='.13 .11 .26', sub='.32 .30 .43',violet='.35 .2 .75',mint='0 .37 .31';
+const paper='.961 .949 1',green='.9 .976 .945',white='1 1 1';
+const colors={solo:mint,assisted:violet,retry:mint,model:'.55 .32 .03',open:sub};
+function pdfDocument(r){
+  const pages=[];
+  let ops='',y=0;
+  function box(x,top,w,h,color){ops+=`${color} rg ${x} ${842-top-h} ${w} ${h} re f\n`;}
+  function text(x,top,s,size=11,bold=false,color=ink){
+    ops+=`BT /F${bold?2:1} ${size} Tf ${color} rg ${x} ${842-top} Td <${hex(s)}> Tj ET\n`;
+  }
+  function para(x,top,lines,leading=15,size=11,bold=false,color=ink){
+    for(const line of lines){text(x,top,line,size,bold,color);top+=leading;}
+    return top;
+  }
+  function start(){
+    box(0,0,595,84,ink);box(0,84,595,4,'.49 .34 .91');
+    text(36,41,'léieren.',26,true,white);
+    text(37,63,'The Art of Learning',10,false,'.83 .8 1');
+    text(210,38,r.title,18,true,white);
+    text(210,61,r.group+'  ·  '+r.scope,10,false,white);
+    y=112;
+  }
+  function finish(){
+    box(36,785,523,1,paper);
+    para(36,802,wrap(r.warning,9,465),12,9,false,sub);
+    text(530,803,`${pages.length+1}`,11,true,violet);
+    pages.push(ops);ops='';
+  }
+  function room(h){if(y+h>774){finish();start();}}
+  start();
+  for(const [i,s] of r.stats.entries()){
+    const x=36+i*105;
+    box(x,106,101,69,s.id==='solo'?green:paper);
+    text(x+10,134,s.n,22,true,colors[s.id]);
+    para(x+10,151,wrap(s.label,9.3,84,true),11,9.3,true,ink);
+  }
+  y=203;
+  text(36,y,r.summaryTitle,14,true);
+  y=para(36,y+20,wrap(r.summary,11.5,520),15,11.5);
+  if(r.metric){text(36,y+5,r.metric,10,true,mint);y+=21;}
+  y+=16;
+  text(36,y,r.tableTitle,14,true);y+=11;
+  for(const row of r.details){
+    const comments=wrap(row.notes,10.5,456);
+    const h=46+comments.length*14;
+    room(h+4);
+    box(36,y,523,1,'.88 .87 .93');
+    box(36,y+10,25,25,paper);
+    text(41,y+27,row.i,10,true,violet);
+    text(73,y+16,row.meta,9.5,false,sub);
+    text(73,y+33,row.task,12,true);
+    text(555-width(row.status,10.5,true),y+28,row.status,10.5,true,colors[row.id]);
+    para(73,y+49,comments,14,10.5,false,sub);
+    y+=h;
+  }
+  const lines=wrap(r.legend,9.5,520);
+  room(lines.length*13+16);
+  y=para(36,y+12,lines,13,9.5,false,sub)+15;
+  const intro=wrap(r.proposal,11,483),task=wrap(r.practice?r.taskLang.toUpperCase()+'    '+r.practice:'',11.5,483,true);
+  const second=wrap(r.second?r.lang.toUpperCase()+'    '+r.second:'',11,483);
+  const height=(r.code?92:58)+(intro.length+task.length+second.length)*15+(second.length?6:0);
+  room(height);
+  box(36,y,523,height,green);
+  text(53,y+24,r.next,13.5,true,mint);
+  y=para(53,y+46,intro);
+  y=para(53,y+8,task,15,11.5,true);
+  if(second.length)y=para(53,y+6,second);
+  if(r.code)text(53,y+18,r.challenge+'    '+r.code,12,true,mint);
+  finish();
+  const objects=['<< /Type /Catalog /Pages 2 0 R >>',
+    `<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_,i)=>5+2*i+' 0 R').join(' ')}] >>`,
+    ...['Helvetica','Helvetica-Bold'].map(name=>`<< /Type /Font /Subtype /Type1 /BaseFont /${name} /Encoding /WinAnsiEncoding >>`)];
+  pages.forEach((content,i)=>{
+    objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6+2*i} 0 R >>`);
+    objects.push(`<< /Length ${content.length} >>\nstream\n${content}endstream`);
+  });
+  const offsets=[];
+  let doc='%PDF-1.4\n';
+  objects.forEach((obj,i)=>{offsets.push(doc.length);doc+=`${i+1} 0 obj\n${obj}\nendobj\n`;});
+  const end=doc.length;
+  doc+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;
+  offsets.forEach(n=>{doc+=String(n).padStart(10,'0')+' 00000 n \n';});
+  return doc+`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${end}\n%%EOF\n`;
+}
+
+return {pdfDocument};})();
+modules["src/workshop/editor.js"]=(()=>{
+const { items, story, ops, tongues, signs, valid }=modules["src/workshop/tasks.js"];
+const { analyse }=modules["src/workshop/parse.js"];
+const { ui }=modules["src/language/index.js"];
+const { languages }=modules["src/config/catalog.js"];
+const { button, sym }=modules["src/workshop/board.js"];
+
+const samples=[
+  ['fr','Il y a cinq paniers. Chaque panier contient trois pommes. Combien de pommes y a-t-il en tout ?'],
+  ['de','Verteile 24 Kekse gleichmäßig auf 4 Teller. Wie viele sind auf jedem Teller?'],
+  ['lb','Ech hunn 17 Stären a kréien nach 8 dobäi. Wéi vill hunn ech elo?'],
+  ['fr','Il y a 32 billes. On en enlève 9. Combien en reste-t-il ?']
+];
+const errors={
+  range:'Diese Zahlen passen noch nicht auf die Tafel. Prüfe Zahlen und Rechenweg.',
+  format:'Ich brauche zwei ganze Zahlen und eine klare Frage. Versuche einen kürzeren Satz oder stelle die Aufgabe unten selbst zusammen.',
+  unclear:'Ich sehe zwei Zahlen. Was passiert mit den Mengen? Wähle unten den passenden Weg.',
+  badcode:'Prüfe die Zeichen im Übungscode.'
+};
+const $=id=>document.getElementById(id);
+function selector(field,lang){
+  return `<div class="picks">${tongues.map(v=>button(field+'-'+v,languages[v],'',`aria-pressed="${v===lang}"`)).join('')}</div>`;
+}
+const range='Plus und Minus bis 100. Mal und Teilen im kleinen Einmaleins, ohne Rest. Beide Ausgangszahlen ab 2. Beim Teilen mindestens 2 pro Gruppe.';
+function editor(lang){
+  return `<div class="w-editor"><p>Eine kurze Sachaufgabe oder Rechnung mit zwei Zahlen. Nur erfundene Beispiele, keine Namen oder persönlichen Angaben.</p>
+    <div class="w-voice"><label for="w-voice">Vorlesen auf</label><select id="w-voice">${tongues.map(v=>`<option value="${v}" ${lang===v?'selected':''}>${languages[v]}</option>`).join('')}</select>
+    ${button('dictate',sym('mic')+' Diktieren','outlined','aria-pressed="false"')}</div>
+    <textarea id="w-raw" rows="3" maxlength="240" spellcheck="false" autocomplete="off" autocorrect="off" aria-label="Deine Testaufgabe" placeholder="z. B. Drei Körbe mit jeweils fünf Äpfeln. Wie viele sind es zusammen?"></textarea>
+    <small>Nur lokal, wenn der Browser die passende Sprache unterstützt. Text vor dem Prüfen kontrollieren.</small>
+    <div class="w-samples">Beispiele ${samples.map(([lang],i)=>button('sample-'+i,lang.toUpperCase()+' '+['×','÷','+','−'][i],'outlined')).join('')}</div>
+    ${button('analyse','Aufgabe prüfen '+sym('go'),'primary wide')}
+    <div id="w-preview" aria-live="polite"></div>
+    <details id="w-builder"><summary>Aufgabe selbst zusammenstellen</summary>
+      <p>${range}</p>
+      <div class="w-params">
+      <label>Zahl 1<input type="number" min="2" max="100" step="1" id="w-a" value="3"></label>
+      <label>Rechenweg<select id="w-op">${ops.map((op,i)=>`<option value="${op}">${signs[op]} ${['Gruppen bilden','Verteilen','Dazulegen','Wegnehmen'][i]}</option>`).join('')}</select></label>
+      <label>Zahl 2<input type="number" min="2" max="100" step="1" id="w-b" value="4"></label>
+      </div>
+      <label>Darstellung<select id="w-item">${items.map((item,i)=>`<option value="${i}">${item.de[2]} · ${item.de[0]}</option>`).join('')}<option value="5">Rechnung ohne Text</option></select></label>
+      ${button('build','Vorschau zeigen','outlined wide')}</details>
+    <details id="w-codebox"><summary>Übungscode eingeben</summary>
+      <p>Der Code öffnet nur eine Aufgabe. Er enthält keine Lerndaten.</p>
+      <label>Code vom Bericht<input id="w-code" maxlength="9" placeholder="000-000-0" autocomplete="off" spellcheck="false"></label>
+      ${button('decode','Übung öffnen','outlined wide')}</details>
+    <p class="w-small">Lokale Regeln für Deutsch, Französisch und Luxemburgisch. ${range} Unbekannte Gegenstände werden als Plättchen dargestellt. Prüfe die Formulierung.</p></div>`;
+}
+function editAction(action,explain){
+  if(action.startsWith('sample-')){
+    const [lang,raw]=samples[Number(action.slice(7))];
+    $('w-voice').value=lang;$('w-raw').value=raw;$('w-preview').replaceChildren();$('w-raw').focus();
+    return null;
+  }
+  const el=$('w-preview'),lang=$('w-voice').value;
+  let parsed;
+  if(action==='build'){
+    const item=Number($('w-item').value);
+    const task={a:$('w-a').valueAsNumber,b:$('w-b').valueAsNumber,op:$('w-op').value,item:Math.min(item,4),plain:item===5,lang};
+    parsed=valid(task)?{task}:{error:'range'};
+  }else if(action==='decode'){
+    const code=$('w-code').value.replace(/[ -]/g,'').toUpperCase();
+    parsed=/^\d{6}[\dA]$/.test(code)?analyse(code.slice(0,3)+'-'+code.slice(3,6)+'-'+code[6],lang):{error:'badcode'};
+  }else parsed=analyse($('w-raw').value,lang);
+  const {task,error}=parsed;
+  if(error){
+    const caution=Object.hasOwn(ui,error);
+    if(caution)$('w-raw').value='';
+    el.innerHTML=`<div class="w-note" lang="${caution?explain:'de'}">${caution?ui[error][explain]:errors[error]}</div>`;
+    if(!caution&&action!=='decode'){
+      $('w-builder').open=true;
+      if(parsed.a&&parsed.a<=100&&parsed.b&&parsed.b<=100){
+        $('w-a').value=parsed.a;$('w-b').value=parsed.b;$('w-item').value=parsed.item;
+        $('w-voice').value=parsed.lang;
+      }
+    }
+  }else{
+    $('w-voice').value=task.lang;
+    $('w-op').value=task.op;$('w-a').value=task.a;$('w-b').value=task.b;$('w-item').value=task.plain?5:task.item;
+    $('w-builder').open=false;
+    $('w-codebox').open=false;
+    el.innerHTML=`<div class="w-note"><h3>${parsed.code?'Deine Übung':'So habe ich es verstanden'} · ${task.lang.toUpperCase()}</h3>
+      <p lang="${task.lang}">${story(task).text}</p>
+      <small>Passt die Bedeutung? Die Tafel verwendet diese Fassung.</small>
+      <div class="w-next">${button('revise','Anpassen','outlined')+button('accept','Ja, starten '+sym('go'),'primary')}</div></div>`;
+  }
+  el.scrollIntoView({block:'nearest'});
+  return task?parsed:null;
+}
+
+return {selector,editor,editAction};})();
+modules["src/workshop/main.js"]=(()=>{
+const { WorldLog }=modules["src/workshop/worlds.js"];
+const { version, languages }=modules["src/config/catalog.js"];
+const { applyWorld }=modules["src/adaptive/visual.js"];
+const { Lesson }=modules["src/workshop/lesson.js"];
+const { boardText, coach }=modules["src/workshop/prompts.js"];
+const { button, boardHTML, sym }=modules["src/workshop/board.js"];
+const { report, reportHTML, csv }=modules["src/workshop/report.js"];
+const { pdfDocument }=modules["src/workshop/pdf.js"];
+const { editor, editAction, selector }=modules["src/workshop/editor.js"];
+const { seed, decodeTask, nextTask, ops, signs }=modules["src/workshop/tasks.js"];
+const $=id=>document.getElementById(id);
+function download(body,filename,mime){
+  const href=URL.createObjectURL(new Blob([body],{type:mime}));
+  const link=document.createElement('a');
+  link.href=href;link.download=filename;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),30000);
+}
+function createWorkshop({avatar,speech,cancel,notify,prefs,paint,session,tiles}){
+  const root=document.documentElement,panel=$('w-panel'),body=$('w-body');
+  let serial=0;
+  const nextIndex=()=>++serial, l=new Lesson(nextIndex), log=new WorldLog(nextIndex);
+  session.observe=(s,previous,action)=>log.capture(s,previous,action);
+  const rows=()=>[...l.rows,...log.rows].sort((a,b)=>a.order-b.order);
+  let active=true,lang='de',teacher=false,candidate=null,draft='',sheet,series=0;
+  function clear(){
+    l.reset();log.clear();tiles.clear();lang='de';teacher=false;draft='';series=0;serial=0;
+    $('lesson').replaceChildren();$('w-report').textContent='Lernbericht';
+    if(!$('dialog').open)$('dialog-content').replaceChildren();
+  }
+  function switchPage(){
+    $('report-base').hidden=active;$('report-base').innerHTML=sym('bars');
+    $('base-nav').hidden=active;$('w-nav').hidden=!active;
+    $('lesson').hidden=!active;$('board').hidden=active;
+    $('switchpage').innerHTML=active?sym('layers')+'Alle Lernwelten':sym('go')+'Zur Nachhilfe';
+    root.dataset.tutor=active?'on':'off';
+    document.querySelector('.skip').href=active?'#w-input':'#answer';
+  }
+  switchPage();
+  function draw(){
+    applyWorld(root,'3.1',prefs);
+    avatar.mount('explorer');
+    const exp=l.explain;
+    $('lesson').lang=exp;
+    $('lesson').innerHTML=boardHTML(l);
+    if($('w-input'))$('w-input').value=draft;
+    document.querySelector('.skip').href=l.done?'#w-title':'#w-input';
+    $('w-report').innerHTML=sym('bars')+'Lernbericht'+(rows().length?`<span class="w-count">${rows().length}</span>`:'');
+    $('feedback').textContent=coach(l);
+    $('feedback').lang=exp;
+    $('return').hidden=true;
+    $('explainLang').innerHTML=exp.toUpperCase()+'<span aria-hidden="true">▾</span>';
+    $('explainLang').ariaLabel='Erklärungssprache · '+languages[exp];
+    $('mode').innerHTML=`<span>Demo · Ohne KI ${sym('info')}</span><small>Nur Erwachsene · Testdaten</small>`;
+    avatar.pose(l.done&&l.current.outcome!=='model'?'encourage':l.current.touched?'explain':'idle');
+  }
+  function change(fn,clear=false){
+    cancel();
+    if(clear)draft='';
+    fn();draw();
+  }
+  function focusAfter(selector){
+    const target=$('lesson').querySelector(selector);
+    if(target)target.focus({preventScroll:true});
+  }
+  function listen(){speech.speak([[coach(l),l.explain]],$('listen'));}
+  function close(){
+    cancel();candidate=null;
+    panel.close();body.replaceChildren();$('w-status').textContent='';
+    sheet=null;
+  }
+  function popup(key,title,html){
+    panel.dataset.kind=key;
+    $('w-caption').textContent=title;
+    $('w-status').textContent='';
+    body.innerHTML=html;
+    if(!panel.open)panel.showModal();
+    else $('w-close').focus({preventScroll:true});
+    panel.scrollTop=0;
+  }
+  function open(page){
+    cancel();
+    if(page==='report'){
+      sheet=report(rows(),lang,teacher);
+      return popup(page,'Lernbericht',reportHTML(sheet));
+    }
+    if(page==='editor'){
+      candidate=null;
+      return popup(page,'Meine Hausaufgabe',editor(l.task.lang));
+    }
+    if(page==='languages'){
+      return popup(page,'Sprachen',`<fieldset><legend>Unterricht · Aufgabentext</legend>${selector('lang',l.task.lang)}</fieldset>
+        <fieldset><legend>Erklärung · Cameron</legend>${selector('explain',l.explain)}</fieldset>
+        <p>Die Aufgabe bleibt erhalten. Die Berichtssprache wählst du im Lernbericht.</p>${button('close','Fertig','primary wide')}`);
+    }
+    if(page==='restart')return popup(page,'Neue Session',`<p>Die Nachhilfe, ihr Bericht und die aktuelle Übung in den Lernwelten werden zurückgesetzt. Gespeicherte Dateien bleiben auf deinem Gerät.</p>
+      <div class="w-next">${button('close','Zurück','outlined')+button('reset','Neu beginnen','primary')}</div>`);
+    if(page==='practice'){
+      return popup(page,'Mit Cameron üben',`<p>Cycle 3.1 · Wähle eine Rechenart. Jede Runde bekommt neue Zahlen. Eine begonnene Aufgabe bleibt im Lernbericht sichtbar.</p>
+        <div class="w-pickop">${ops.map((op,i)=>button('practice-'+op,`<b>${signs[op]}</b>${['Malnehmen','Teilen','Plus','Minus'][i]}`,'outlined')).join('')}</div>
+        <div class="w-next">${button('transfer','Ähnliche Aufgabe '+sym('go'),'primary')+button('compare','Ohne Text','outlined')}</div>
+        <p>Auch Lesen und andere Klassen ausprobieren? Die vier Lernwelten bieten weitere Beispiele. Bearbeitete Aufgaben erscheinen im selben Bericht.</p>
+        ${button('switch',sym('layers')+'Alle Lernwelten','outlined wide')}`);
+    }
+    if(page==='answerMic')return popup(page,'Antwort diktieren',`<p>Nur mit lokaler Erkennung für ${languages[l.explain]}. Bitte nur eine erfundene Antwort sprechen und den erkannten Text vor dem Absenden prüfen.</p>${button('startMic','Diktat starten','primary wide')}`);
+    if(page==='info')return popup(page,'So arbeitet die Demo',`<p><b>Nur für Erwachsene mit erfundenen Testdaten.</b> Bitte keine Namen, persönlichen Angaben oder echten Hausaufgaben eingeben.</p>
+      <h3>Was tatsächlich berechnet wird</h3><p>Lokale Sprachregeln erkennen ausgewählte Aufgaben mit zwei Zahlen. Du bestätigst die Fassung. Daraus entstehen Tafel, Rechnung, Hilfen und Folgeaufgaben. Der Bericht enthält die bearbeiteten Aufgaben dieser Sitzung. Sie starten leer. Keine automatische Weitergabe.</p>
+      <h3>Was vorbereitet ist</h3><p>Cameron ist eine Illustration. Für Rückfragen und Erklärungen kombiniert die Demo vorformulierte Texte. Keine freie KI. Diktat und Ausgabe nur mit passenden lokalen Browserfunktionen.</p>
+      <h3>Wo die Grenzen liegen</h3><p>Die Regeln können Bedeutungen verfehlen. Die Aufgaben, Übersetzungen und Schutzmechanismen sind nicht fachlich oder sicherheitstechnisch validiert. Hier wird niemand benachrichtigt. Beim Neuladen beginnt eine neue Sitzung. Exporte bleiben beim Empfänger.</p>
+      <div class="credits"><b>léieren. – The Art of Learning · v${version}</b><br>Léier an dengem Rhythmus.<br>Frank G und Sonja<br>Creative Evolution Atelier – Human-AI Collaboration</div>`);
+  }
+  function transition(action,b){
+    if(['editor','report','practice','languages'].includes(action))return open(action);
+    if(action==='close')return close();
+    if(action==='switch'){
+      close();active=!active;switchPage();paint();window.scrollTo(0,0);return;
+    }
+    if(action==='reset'){
+      close();session.reset({level:'3.1',subject:'math'});$('answer').value='';
+      clear();paint();window.scrollTo(0,0);return;
+    }
+    if(['family','teacher'].includes(action)){
+      teacher=action==='teacher';
+      open('report');body.querySelector('[data-w="'+action+'"]').focus({preventScroll:true});return;
+    }
+    if(action==='pdf'||action==='csv'){
+      if(!sheet?.details.length)return;
+      const name='leieren-'+(teacher?'teaching':'family')+'-'+lang+'.'+action;
+      try{
+        if(action==='pdf')download(pdfDocument(sheet),name,'application/pdf');
+        else download(csv(sheet),name,'text/csv;charset=utf-8');
+      }catch{notify('Download nicht möglich. Die Ansicht bleibt geöffnet.');}
+      return;
+    }
+    if(action==='dictate'){
+      candidate=null;$('w-preview').replaceChildren();
+      return speech.dictate($('w-voice').value,$('w-raw'),b);
+    }
+    if(action==='answerMic')return b.getAttribute('aria-pressed')==='true'?cancel():open(action);
+    if(action==='startMic'){
+      close();return speech.dictate(l.explain,$('w-input'),$('lesson').querySelector('.mic'));
+    }
+    if(['analyse','decode','build'].includes(action)||action.startsWith('sample-')){
+      cancel();candidate=editAction(action,l.explain);return;
+    }
+    if(action==='revise'){
+      $('w-preview').replaceChildren();candidate=null;
+      $('w-builder').open=true;$('w-a').focus();return;
+    }
+    if(action==='accept'||action==='useCode'){
+      const task=action==='accept'?candidate?.task:decodeTask(sheet.code);
+      if(!task)return;
+      const type=action==='useCode'?'transfer':candidate.code?'code':'own';
+      close();change(()=>l.begin(task,type),true);window.scrollTo(0,0);return;
+    }
+    const [type,key]=action.split('-');
+    if(type==='lang'||type==='explain'){
+      change(()=>l.language(type,key));
+      open('languages');body.querySelector('[data-w="'+action+'"]').focus({preventScroll:true});return;
+    }
+    if(type==='practice'){
+      const base={...seed,lang:l.task.lang,op:key,a:key==='div'?12:key==='sub'?15:3,b:4};
+      close();change(()=>l.begin(nextTask(base,false,false,series++),'practice'),true);
+      window.scrollTo(0,0);return;
+    }
+    if(action==='compare'||action==='transfer'){
+      close();change(()=>l.next(action==='compare'),true);window.scrollTo(0,0);return;
+    }
+    if(action==='side'){change(()=>l.compare(),true);focusAfter('#w-input');return;}
+    if(action==='read')return speech.speak([[boardText(l),l.task.lang]],b);
+    if(type==='choice'){submit(key);return;}
+    if(action==='plus'){submit(l.task.a+' + '+l.task.b);return;}
+    if(type==='move')change(()=>l.move(Number(key)));
+    else if(action==='clearBoard')change(()=>{l.clearBoard();l.showBoard();});
+    else if(action==='resume')change(()=>l.resume(),true);
+    else if(['word','probe','hint','board','undo'].includes(action)){
+      const method={probe:'askProbe',board:'showBoard'}[action]||action;
+      change(()=>l[method]());
+    }
+    if(l.done)focusAfter('[data-w="transfer"]');
+    else if(type==='move'||action==='undo'||action==='hint')focusAfter('[data-w="'+action+'"]');
+    else focusAfter('.roundchoice,#w-input');
+  }
+  function submit(raw){
+    change(()=>l.submit(raw),true);
+    if(l.done)focusAfter('[data-w="transfer"]');
+    else focusAfter('.roundchoice,#w-input');
+    if(matchMedia('(max-width:860px),(max-aspect-ratio:11/10)').matches){
+      $('w-input')?.blur();$('guide').scrollIntoView({block:'nearest'});
+    }
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-w]');
+    if(b)transition(b.dataset.w,b);
+    if(e.target===panel){
+      const r=panel.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)close();
+    }
+  });
+  document.addEventListener('input',e=>{
+    if(e.target.id==='w-input')draft=e.target.value;
+    if(e.target.closest('.w-editor')){
+      candidate=null;$('w-preview').replaceChildren();
+    }
+  });
+  document.addEventListener('change',e=>{
+    if(e.target.id==='r-lang'){
+      lang=e.target.value;open('report');$('r-lang').focus({preventScroll:true});
+    }
+    if(e.target.id==='w-voice')cancel();
+  });
+  document.addEventListener('submit',e=>{
+    if(e.target.id==='w-answer'){e.preventDefault();submit($('w-input').value);}
+  });
+  panel.addEventListener('cancel',e=>{e.preventDefault();close();});
+  window.addEventListener('pagehide',()=>{
+    if(panel.open)close();
+    clear();if(active)draw();
+  });
+  return {get active(){return active;},draw,listen,open,clear};
+}
+
+return {createWorkshop};})();
 modules["src/tutoring/engine.js"]=(()=>{
 // Pure state machine. No dialog history or learner identity in this object.
 const { normalizedAnswer }=modules["src/tutoring/match.js"];
@@ -943,7 +2550,9 @@ class Session {
     this.act(type,type==='answer'?value:undefined);
   }
   act(type,value) {
+    const previous=this.state;
     this.state=transition(this.unit,this.state,{type,value});
+    this.observe?.(this,previous,{type,value});
   }
 }
 
@@ -954,23 +2563,6 @@ modules["src/config/runtime.js"]=(()=>{
 const requestStrategy = null;
 
 return {requestStrategy};})();
-modules["src/adaptive/visual.js"]=(()=>{
-const { worlds, getLevel }=modules["src/config/catalog.js"];
-
-// Theme choice never overwrites accessibility settings.
-function applyWorld(root, level, prefs) {
-  const {world} = getLevel(level);
-  const theme = worlds[world];
-  Object.assign(root.dataset, {
-    world, density:theme.density, navigation:theme.navigation,
-    ink:world === 'lab' && prefs.night ? 'dark' : 'light',
-    motion:prefs.calm ? 'off' : theme.motion, type:prefs.size,
-    space:prefs.space ? 'wide' : 'normal', focus:prefs.focus ? 'on' : 'off'
-  });
-  return theme;
-}
-
-return {applyWorld};})();
 modules["src/adaptive/learning.js"]=(()=>{
 // Local, explicit preferences only. No inference, profile or persistence.
 function preferences() {
@@ -1022,7 +2614,7 @@ const { locale }=modules["src/language/index.js"];
 function createSpeech(avatar,notify,field) {
   const synth=globalThis.speechSynthesis;
   const Recognition=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition;
-  let active=null, generation=0, listening=false, reading=null;
+  let active=null, generation=0, listening=false, reading=null, trigger=null;
   function cancel(){
     generation++;
     const instance=active;
@@ -1032,6 +2624,8 @@ function createSpeech(avatar,notify,field) {
     reading?.setAttribute('aria-pressed','false');
     reading=null;
     listening=false;
+    trigger?.setAttribute('aria-pressed','false');
+    trigger=null;
     document.getElementById('mic').setAttribute('aria-pressed','false');
     avatar.pose('idle');
   }
@@ -1059,8 +2653,8 @@ function createSpeech(avatar,notify,field) {
       for(const item of items) synth.speak(item);
     } catch {cancel();notify('Keine passende lokale Stimme verfügbar. Es wird kein Online-Dienst verwendet.');}
   }
-  async function dictate(lang) {
-    const same=listening;
+  async function dictate(lang,target=field,button=document.getElementById('mic')) {
+    const same=listening&&trigger===button;
     cancel();
     if(same)return;
     const id=generation;
@@ -1077,18 +2671,19 @@ function createSpeech(avatar,notify,field) {
       active.continuous=false;
       active.onresult=e=>{
         if(id===generation) {
-          field.value=e.results[0][0].transcript.slice(0,field.maxLength);
-          field.dispatchEvent(new Event('input'));
-          field.focus();
+          target.value=e.results[0][0].transcript.slice(0,target.maxLength);
+          target.dispatchEvent(new Event('input'));
+          target.focus();
         }
       };
       active.onend=()=>{if(id===generation){active=null;cancel();}};
       active.onerror=()=>{if(id===generation){cancel();notify('Diktat beendet. Du kannst die Tastatur nutzen.');}};
       active.start();
       listening=true;
-      document.getElementById('mic').setAttribute('aria-pressed','true');
+      trigger=button;
+      trigger.setAttribute('aria-pressed','true');
       avatar.pose('listening');
-    }catch{if(generation===id){cancel();notify('Lokales Diktat ist hier nicht verfügbar. Bitte tippe deine Antwort ein.');}}
+    }catch{if(generation===id){cancel();notify('Lokales Diktat ist hier nicht verfügbar. Bitte verwende die Tastatur.');}}
   }
   return {cancel,speak,dictate};
 }
@@ -1111,56 +2706,6 @@ function checkGeneration(raw) {
 }
 
 return {approvedStrategy,checkGeneration};})();
-modules["src/ui/icons.js"]=(()=>{
-const paths = {
-  graduate:'M2 9l10-5 10 5-10 5L2 9zm4 3v5q6 5 12 0v-5m4-3v7',
-  math:'M3 6h7M6.5 2.5v7M15 6h6M4 15l5 5m0-5-5 5m11-4h6m-6 4h6',
-  book:'M12 6Q8 3 2 4v15q7-1 10 2 3-3 10-2V4q-6-1-10 2v15',
-  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20m-10 10c6-6 6-14 0-20-6 6-6 14 0 20Z',
-  down:'m6 9 6 6 6-6',
-  focus:'M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z',
-  fullscreen:'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6',
-  shrink:'M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6',
-  sliders:'M3 6h3m4 0h11m-18 6h11m4 0h3M3 18h5m4 0h9M10 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm8 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm-6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
-  mic:'M9 5a3 3 0 1 1 6 0v7a3 3 0 1 1-6 0V5ZM5 11v1a7 7 0 1 0 14 0v-1m-7 8v3',
-  volume:'M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14',
-  bulb:'M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9H9Zm0 3h6m-4 2h2',
-  check:'m4 12 5 5L20 6',
-  refresh:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
-  pause:'M8 5v14m8-14v14',
-  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.4',
-  close:'m6 6 12 12M6 18 18 6',
-  stop:'M5 5h14v14H5Z',
-  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
-  moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
-  layers:'m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 18l10 5 10-5',
-  atom:'M18 18C7 29-5 19 12 8s13 6 3 9S-1 1 8 4s18 16 10 16S2 11 4 6q3-5 9 4m-1 2h.01',
-  planet:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM4 11c-8 8 2 8 11 3s8-9 4-8',
-  spark:'M11 3Q10 11 2 12q8 1 9 9 1-8 9-9-8-1-9-9ZM19 2v5m-2.5-2.5h5',
-  pen:'M4 16 17 3q2-2 4 0t0 4L8 20l-5 1 1-5Zm11-11 4 4',
-  adjust:'M6 4h12M6 12h12M6 20h12M2 4h.1M2 12h.1M2 20h.1'
-};
-function icon(name,extra='') {
-  return `<svg class="icon ${extra}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${name==='atom'?'<g transform="rotate(-38 12 12)"><ellipse cx="12" cy="12" rx="11" ry="5"/><ellipse cx="12" cy="12" ry="11" rx="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></g>':`<path d="${paths[name]}"/>`}</svg>`;
-}
-function illustration(kind) {
-  if(kind==='stars')return `<svg class="planet" viewBox="0 0 78 68" aria-hidden="true">
-  <g transform="rotate(-25 39 34)">
-    <circle cx="38" cy="34" r="24" fill="#7955e4"/>
-    <path d="M16 25Q37 18 57 23M21 17Q37 13 51 16" stroke="#ad95fd" fill="none" stroke-width="4" stroke-linecap="round"/>
-    <path d="M18 46Q39 50 58 45L53 52Q41 59 24 54Z" fill="#5a37bf"/>
-    <path d="M15 28C-24 44 99 44 61 28" fill="none" stroke="#ed9e31" stroke-width="6" stroke-linecap="round"/>
-    <path d="M15 27C-24 42 99 42 61 27" fill="none" stroke="#ffdc72" stroke-width="4" stroke-linecap="round"/>
-  </g><path fill="#ffbc36" d="M11 3Q12 11 20 12Q12 13 11 21Q10 13 2 12Q10 11 11 3ZM66 44Q67 50 74 51Q67 52 66 59Q65 52 58 51Q65 50 66 44Z"/><circle fill="#9c7af7" cx="70" cy="6" r="2.4"/></svg>`;
-  return icon(({fractions:'layers',algebra:'atom',orchard:'sun'})[kind]||'book','title-icon');
-}
-const star = `<svg viewBox="0 0 42 42" aria-hidden="true">
-<path fill="#ec992b" d="M17 6Q21-2 25 6L29 13L37 15Q44 16 38 23L32 29L33 36Q34 43 26 39L21 36L14 40Q7 42 9 35L10 28L4 22Q-1 16 6 15L14 13Z"/>
-<path fill="#ffca41" d="M17 5Q21-3 25 5L29 12L37 13Q44 14 38 21L31 27L32 34Q33 40 26 36L21 33L14 37Q8 39 10 32L11 26L4 20Q-1 14 6 13L14 12Z"/>
-<path d="m7 16 9-1 4-9" stroke="#ffe890" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const apple = `<svg viewBox="0 0 44 46" aria-hidden="true"><path d="M22 17Q23 6 18 4" stroke="#734329" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M23 11Q21 1 36 2Q35 11 23 11Z" fill="#4a984c"/><path d="M22 15C-1 1-1 34 13 42Q17 44 22 42C40 52 52 2 22 15" fill="#ec5740"/><path d="M10 27Q10 20 14 20" fill="none" stroke="#ffb5a2" stroke-width="4" stroke-linecap="round"/></svg>`;
-
-return {icon,illustration,star,apple};})();
 modules["src/ui/board.js"]=(()=>{
 const { star, apple, icon, illustration }=modules["src/ui/icons.js"];
 const { localized, ui, say }=modules["src/language/index.js"];
@@ -1279,7 +2824,7 @@ function showPanel(page,session,prefs,connected) {
     case 'restart':
     case 'subjects':
       title=page==='restart'?'Neue Session':'Lernfach wählen';
-      content=`<p>${page==='restart'?'Wähle ein Fach, um die bisherige Übung zu beenden und von vorn zu beginnen.':'Mathe, deutsche oder französische Leseübungen. Ein Fachwechsel startet die Übung neu.'}</p>
+      content=`<p>${page==='restart'?'Mit der Fachwahl beginnt eine neue Sitzung. Sie löscht auch den bisherigen Lernbericht und die Nachhilfe.':'Mathe, deutsche oder französische Leseübungen. Ein Fachwechsel startet die Übung neu.'}</p>
         <div class="list">${Object.entries(subjects).map(([id,label])=>choice(page==='restart'?'new':'subject',id,icon(id==='math'?'math':'book')+label,id===c.subject&&page!=='restart')).join('')}</div>
         <p>Exemplarische Inhalte · fachlich noch nicht validiert</p>`;
       break;
@@ -1326,6 +2871,7 @@ function showPanel(page,session,prefs,connected) {
 
 return {showPanel};})();
 modules["src/app.js"]=(()=>{
+const { createWorkshop }=modules["src/workshop/main.js"];
 const { Session, examples }=modules["src/demo/engine.js"];
 const { subjects, languages, getLevel }=modules["src/config/catalog.js"];
 const { requestStrategy }=modules["src/config/runtime.js"];
@@ -1343,10 +2889,15 @@ const session=new Session(), prefs=preferences(), tiles=new Set();
 const root=document.documentElement, field=$('answer'), dialog=$('dialog');
 const avatar=createAvatar($('scene'),$('state'));
 const speech=createSpeech(avatar,notify,field);
-let timer, pending, connected=typeof requestStrategy==='function';
+let workshop, timer, pending, connected=typeof requestStrategy==='function';
 
 function notify(text){
   clearTimeout(timer);
+  if($('w-panel').open){
+    $('w-status').textContent=text;
+    timer=setTimeout(()=>{$('w-status').textContent='';},4800);
+    return;
+  }
   $('status').textContent=text;
   timer=setTimeout(()=>{$('status').textContent='';},4400);
 }
@@ -1378,6 +2929,7 @@ function header() {
 }
 function paint(){
   header();
+  if(workshop?.active)return workshop.draw();
   renderBoard(session,prefs,tiles);
   avatar.pose(session.state.prefix==='success'||session.state.phase==='done'?'encourage':session.state.help?'explain':'idle');
 }
@@ -1393,6 +2945,7 @@ function update(fn,erase=true) {
   }
   if(erase)field.value='';
   paint();
+  if(workshop?.active)return;
   if(session.state.phase!=='ask') $('next').focus({preventScroll:true});
   if(matchMedia('(max-width:860px),(max-aspect-ratio:11/10)').matches&&(erase||prevState!==session.state)) {
     field.blur();
@@ -1401,6 +2954,7 @@ function update(fn,erase=true) {
 }
 function open(page) {
   cancel();
+  if(workshop?.active&&['restart','info','languages'].includes(page))return workshop.open(page);
   showPanel(page,session,prefs,connected);
 }
 function retitle(element,pressed,on,off){
@@ -1468,6 +3022,7 @@ function openChoice(button) {
   if(data.level||data.subject||data.new) {
     dialog.close();
     if(data.level===session.config.level||data.subject===session.config.subject)return;
+    if(data.new)workshop.clear();
     update(()=>session.reset(data.level?{level:data.level}:{subject:data.new||data.subject}));
     if(innerWidth<861)window.scrollTo(0,0);
   }
@@ -1482,7 +3037,7 @@ function openChoice(button) {
 for(const el of document.querySelectorAll('[data-symbol]'))el.innerHTML=icon(el.dataset.symbol);
 document.addEventListener('click',e=>{
   const button=e.target.closest('button');
-  if(button?.dataset.open||button?.closest('dialog'))return openChoice(button);
+  if(button?.dataset.open||button?.closest('#dialog'))return openChoice(button);
   if(e.target===dialog) {
     const r=dialog.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
@@ -1500,8 +3055,10 @@ $('exercise').addEventListener('click',e=>{
     field.value=session.step.choices[Number(word)];
     field.dispatchEvent(new Event('input'));
   }else if(key!==undefined){
+    session.observe?.(session,session.state,{type:'piece'});
     if(tiles.has(key))tiles.delete(key);else tiles.add(key);
-    renderBoard(session,prefs,tiles);
+    if(workshop?.active)return workshop.draw();
+  renderBoard(session,prefs,tiles);
     $('exercise').querySelector(`[data-piece="${key}"]`).focus({preventScroll:true});
   }
 });
@@ -1519,6 +3076,7 @@ $('return').onclick=()=>update(()=>session.act('intro'),false);
 $('focus').onclick=()=>update(()=>{prefs.focus=!prefs.focus;},false);
 $('read').onclick=()=>speech.speak(boardUtterances(session),$('read'));
 $('listen').onclick=()=>{
+  if(workshop?.active)return workshop.listen();
   const {unit,step,state,config}=session;
   const chunks=[[session.text,config.explanation]];
   if(state.phase==='model'||state.phase==='done') {
@@ -1533,7 +3091,7 @@ $('fullscreen').onclick=toggleFull;
 document.addEventListener('fullscreenchange',fullLabel);
 document.addEventListener('webkitfullscreenchange',fullLabel);
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&!dialog.open){
+  if(e.key==='Escape'&&!dialog.open&&!$('w-panel').open){
     cancel();
     if(root.dataset.expanded==='on')return toggleFull();
     if(prefs.focus)update(()=>{prefs.focus=false;},false);
@@ -1541,6 +3099,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();});
 window.addEventListener('pagehide',()=>{cancel();field.value='';});
+workshop=createWorkshop({avatar,speech,cancel,notify,prefs,paint,session,tiles});
 fullLabel();
 paint();
 
